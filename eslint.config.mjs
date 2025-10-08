@@ -1,8 +1,9 @@
 // @ts-check
 
-import js from "@eslint/js";
-import { defineConfig, globalIgnores } from "eslint/config";
+import { globalIgnores, defineConfig } from "eslint/config";
+import perfectionist from "eslint-plugin-perfectionist";
 import tseslint from "typescript-eslint";
+import js from "@eslint/js";
 
 export default defineConfig(
   globalIgnores([".next/", "next-env.d.ts"]),
@@ -11,9 +12,10 @@ export default defineConfig(
   {
     languageOptions: {
       parserOptions: {
-        projectService: true,
         tsconfigRootDir: import.meta.dirname,
+        projectService: true,
       },
     },
-  }
+  },
+  perfectionist.configs["recommended-line-length"]
 );
