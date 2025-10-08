@@ -2,6 +2,8 @@
 
 import { globalIgnores, defineConfig } from "eslint/config";
 import perfectionist from "eslint-plugin-perfectionist";
+import prettier from "eslint-config-prettier/flat";
+import unicorn from "eslint-plugin-unicorn";
 import tseslint from "typescript-eslint";
 import js from "@eslint/js";
 
@@ -17,5 +19,7 @@ export default defineConfig(
       },
     },
   },
-  perfectionist.configs["recommended-line-length"]
+  perfectionist.configs["recommended-line-length"],
+  unicorn.configs.recommended,
+  prettier
 );
