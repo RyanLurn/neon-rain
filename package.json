@@ -15,11 +15,13 @@
     "react-dom": "19.2.0"
   },
   "devDependencies": {
+    "@prettier/plugin-oxc": "0.0.4",
     "@tailwindcss/postcss": "^4.1.14",
     "@types/node": "^24.7.0",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.1",
     "prettier": "3.6.2",
+    "prettier-plugin-curly": "0.3.2",
     "tailwindcss": "^4.1.14",
     "typescript": "^5.9.3"
   }
