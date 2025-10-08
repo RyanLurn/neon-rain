@@ -2,23 +2,32 @@
 
 import { globalIgnores, defineConfig } from "eslint/config";
 import perfectionist from "eslint-plugin-perfectionist";
+import { configs as tseslint } from "typescript-eslint";
 import prettier from "eslint-config-prettier/flat";
+// eslint-disable-next-line import-x/default
 import reactHooks from "eslint-plugin-react-hooks";
+import { importX } from "eslint-plugin-import-x";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 import unicorn from "eslint-plugin-unicorn";
-import tseslint from "typescript-eslint";
 import js from "@eslint/js";
 
 export default defineConfig(
   globalIgnores([".next/", "next-env.d.ts"]),
   js.configs.recommended,
-  tseslint.configs.recommendedTypeChecked,
+  tseslint.recommendedTypeChecked,
   {
     languageOptions: {
       parserOptions: {
         tsconfigRootDir: import.meta.dirname,
         projectService: true,
       },
+    },
+  },
+  {
+    extends: ["import-x/flat/recommended", "import-x/flat/typescript"],
+    /** @type {any} */
+    plugins: {
+      "import-x": importX,
     },
   },
   perfectionist.configs["recommended-line-length"],
