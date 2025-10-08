@@ -8,6 +8,7 @@ import prettier from "eslint-config-prettier/flat";
 import reactHooks from "eslint-plugin-react-hooks";
 import { importX } from "eslint-plugin-import-x";
 import jsxA11y from "eslint-plugin-jsx-a11y";
+import next from "@next/eslint-plugin-next";
 import unicorn from "eslint-plugin-unicorn";
 import js from "@eslint/js";
 
@@ -41,6 +42,20 @@ export default defineConfig(
   },
   {
     ...jsxA11y.flatConfigs.recommended,
+    files: ["**/*.{ts,tsx}"],
+  },
+  {
+    /** @type {any} */
+    rules: {
+      // eslint-disable-next-line import-x/no-named-as-default-member
+      ...next.configs.recommended.rules,
+      // eslint-disable-next-line import-x/no-named-as-default-member
+      ...next.configs["core-web-vitals"].rules,
+    },
+    /** @type {any} */
+    plugins: {
+      "@next/next": next,
+    },
     files: ["**/*.{ts,tsx}"],
   },
   prettier
