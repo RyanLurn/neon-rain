@@ -7,5 +7,5 @@
     "prettier-plugin-tailwindcss"
   ],
   "tailwindStylesheet": "./src/app/globals.css",
-  "tailwindFunctions": ["clsx", "cn", "twMerge", "cva"]
+  "tailwindFunctions": ["clsx", "cn", "tw", "twMerge", "cva"]
 }
