@@ -1,9 +1,9 @@
-import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 
 import { serverEnvironmentVariables } from "@/lib/env/server";
 
-const sql = neon(serverEnvironmentVariables.DATABASE_URL);
-const database = drizzle({ client: sql });
+const database = drizzle({
+  connection: serverEnvironmentVariables.DATABASE_POOLED_CONNECTION_STRING,
+});
 
 export { database };

@@ -4,7 +4,7 @@ import { serverEnvironmentVariables } from "@/lib/env/server";
 
 export default defineConfig({
   dbCredentials: {
-    url: serverEnvironmentVariables.DATABASE_URL,
+    url: serverEnvironmentVariables.DATABASE_DIRECT_CONNECTION_STRING,
   },
   out: "./src/database/migrations",
   schema: "./src/database/schema",
