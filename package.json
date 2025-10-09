@@ -10,7 +10,8 @@
     "format:check": "prettier . --check",
     "check-types": "next typegen && tsc --noEmit",
     "lint": "eslint --cache",
-    "lint:fix": "eslint --cache --fix"
+    "lint:fix": "eslint --cache --fix",
+    "auth:generate": "pnpm dlx @better-auth/cli generate --output ./src/database/schema/auth.ts --config ./src/features/auth/index.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.2",
