@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+
+import { Geist_Mono, Geist } from "next/font/google";
+
 import "@/app/globals.css";
 
 const geistSans = Geist({
@@ -13,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Neon Rain",
   description: "A Next.js SaaS template with Neon and Drizzle",
+  title: "Neon Rain",
 };
 
 export default function RootLayout({
