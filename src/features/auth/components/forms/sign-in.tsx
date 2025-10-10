@@ -1,7 +1,6 @@
 "use client";
 
 import { useForm } from "@tanstack/react-form";
-import { TriangleAlert } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -21,8 +20,8 @@ import {
   Card,
 } from "@/components/ui/card";
 import { passwordValidator, emailValidator } from "@/features/auth/validators";
-import { AlertDescription, AlertTitle, Alert } from "@/components/ui/alert";
 import { defaultSignInValues } from "@/features/auth/utilities/constants";
+import { ErrorAlert } from "@/components/utilities/error-alert";
 import { authClient } from "@/features/auth/client";
 import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
@@ -64,11 +63,11 @@ function SignInForm() {
       </CardHeader>
       <CardContent>
         {serverError && (
-          <Alert variant="destructive" className="mb-6">
-            <TriangleAlert />
-            <AlertTitle>Unable to sign in</AlertTitle>
-            <AlertDescription>{serverError}</AlertDescription>
-          </Alert>
+          <ErrorAlert
+            errorTitle="Unable to sign in"
+            errorMessage={serverError}
+            className="mb-6"
+          />
         )}
         <form
           onSubmit={(event) => void handleSubmit(event)}
