@@ -77,7 +77,7 @@ function SignUpForm() {
                 </Field>
               )}
               validators={{
-                onBlur: nameValidator,
+                onChange: nameValidator,
               }}
               name="name"
             />
@@ -101,7 +101,7 @@ function SignUpForm() {
                 </Field>
               )}
               validators={{
-                onBlur: emailValidator,
+                onChange: emailValidator,
               }}
               name="email"
             />
@@ -124,7 +124,7 @@ function SignUpForm() {
                 </Field>
               )}
               validators={{
-                onBlur: passwordValidator,
+                onChange: passwordValidator,
               }}
               name="password"
             />
