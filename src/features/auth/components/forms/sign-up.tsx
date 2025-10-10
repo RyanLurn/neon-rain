@@ -179,46 +179,44 @@ function SignUpForm() {
               }}
               name="confirmPassword"
             />
-            <FieldGroup>
-              <signUpForm.Subscribe<{
-                isSubmitting: boolean;
-                canSubmit: boolean;
-              }>
-                children={({ isSubmitting, canSubmit }) => (
-                  <Field>
-                    <Button
-                      aria-disabled={!canSubmit}
-                      disabled={!canSubmit}
-                      type="submit"
+            <signUpForm.Subscribe<{
+              isSubmitting: boolean;
+              canSubmit: boolean;
+            }>
+              children={({ isSubmitting, canSubmit }) => (
+                <Field>
+                  <Button
+                    aria-disabled={!canSubmit}
+                    disabled={!canSubmit}
+                    type="submit"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Spinner />
+                        Signing up...
+                      </>
+                    ) : (
+                      "Create Account"
+                    )}
+                  </Button>
+                  <FieldDescription className="px-6 text-center">
+                    <span>Already have an account?</span>{" "}
+                    <Link
+                      onNavigate={(event) =>
+                        isSubmitting && event.preventDefault()
+                      }
+                      href="/sign-in"
                     >
-                      {isSubmitting ? (
-                        <>
-                          <Spinner />
-                          Signing up...
-                        </>
-                      ) : (
-                        "Create Account"
-                      )}
-                    </Button>
-                    <FieldDescription className="px-6 text-center">
-                      <span>Already have an account?</span>{" "}
-                      <Link
-                        onNavigate={(event) =>
-                          isSubmitting && event.preventDefault()
-                        }
-                        href="/sign-in"
-                      >
-                        Sign in
-                      </Link>
-                    </FieldDescription>
-                  </Field>
-                )}
-                selector={(state) => ({
-                  isSubmitting: state.isSubmitting,
-                  canSubmit: state.canSubmit,
-                })}
-              />
-            </FieldGroup>
+                      Sign in
+                    </Link>
+                  </FieldDescription>
+                </Field>
+              )}
+              selector={(state) => ({
+                isSubmitting: state.isSubmitting,
+                canSubmit: state.canSubmit,
+              })}
+            />
           </FieldGroup>
         </form>
       </CardContent>
