@@ -1,17 +1,9 @@
 "use client";
 
-import { useForm } from "@tanstack/react-form";
 import { FormEvent, useState } from "react";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 
-import {
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldError,
-  Field,
-} from "@/components/ui/field";
 import {
   CardDescription,
   CardContent,
@@ -24,15 +16,16 @@ import {
   emailValidator,
   nameValidator,
 } from "@/features/auth/validators";
+import { FieldDescription, FieldGroup, Field } from "@/components/ui/field";
 import { defaultSignUpValues } from "@/features/auth/utilities/constants";
+import { useAuthForm } from "@/features/auth/hooks/use-auth-form";
 import { ErrorAlert } from "@/components/utilities/error-alert";
 import { authClient } from "@/features/auth/client";
 import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 
 function SignUpForm() {
-  const signUpForm = useForm({
+  const signUpForm = useAuthForm({
     onSubmit: async ({ value }) => {
       await authClient.signUp.email(value, {
         onError: (context) => {
@@ -83,97 +76,34 @@ function SignUpForm() {
           onFocus={clearServerError}
         >
           <FieldGroup>
-            <signUpForm.Field
+            <signUpForm.AppField
               children={(field) => (
-                <Field data-invalid={!field.state.meta.isValid}>
-                  <FieldLabel htmlFor="name">Full Name</FieldLabel>
-                  <Input
-                    onChange={(event) => field.handleChange(event.target.value)}
-                    aria-invalid={!field.state.meta.isValid}
-                    value={field.state.value}
-                    onBlur={field.handleBlur}
-                    placeholder="John Doe"
-                    name={field.name}
-                    type="text"
-                    required
-                  />
-                  {!field.state.meta.isValid && (
-                    <FieldError errors={field.state.meta.errors}></FieldError>
-                  )}
-                </Field>
+                <field.TextField label="Full Name" type="text" />
               )}
               validators={{
                 onChange: nameValidator,
               }}
               name="name"
             />
-            <signUpForm.Field
+            <signUpForm.AppField
               children={(field) => (
-                <Field data-invalid={!field.state.meta.isValid}>
-                  <FieldLabel htmlFor="email">Email</FieldLabel>
-                  <Input
-                    onChange={(event) => field.handleChange(event.target.value)}
-                    aria-invalid={!field.state.meta.isValid}
-                    placeholder="m@example.com"
-                    value={field.state.value}
-                    onBlur={field.handleBlur}
-                    name={field.name}
-                    type="email"
-                    required
-                  />
-                  {!field.state.meta.isValid && (
-                    <FieldError errors={field.state.meta.errors}></FieldError>
-                  )}
-                </Field>
+                <field.TextField label="Email" type="email" />
               )}
               validators={{
                 onChange: emailValidator,
               }}
               name="email"
             />
-            <signUpForm.Field
+            <signUpForm.AppField
               children={(field) => (
-                <Field data-invalid={!field.state.meta.isValid}>
-                  <FieldLabel htmlFor="password">Password</FieldLabel>
-                  <Input
-                    onChange={(event) => field.handleChange(event.target.value)}
-                    aria-invalid={!field.state.meta.isValid}
-                    value={field.state.value}
-                    onBlur={field.handleBlur}
-                    name={field.name}
-                    type="password"
-                    required
-                  />
-                  {!field.state.meta.isValid && (
-                    <FieldError errors={field.state.meta.errors}></FieldError>
-                  )}
-                </Field>
+                <field.TextField label="Password" type="password" />
               )}
               validators={{
                 onChange: passwordValidator,
               }}
               name="password"
             />
-            <signUpForm.Field
-              children={(field) => (
-                <Field data-invalid={!field.state.meta.isValid}>
-                  <FieldLabel htmlFor="confirmPassword">
-                    Confirm Password
-                  </FieldLabel>
-                  <Input
-                    onChange={(event) => field.handleChange(event.target.value)}
-                    aria-invalid={!field.state.meta.isValid}
-                    value={field.state.value}
-                    onBlur={field.handleBlur}
-                    name={field.name}
-                    type="password"
-                    required
-                  />
-                  {!field.state.meta.isValid && (
-                    <FieldError errors={field.state.meta.errors}></FieldError>
-                  )}
-                </Field>
-              )}
+            <signUpForm.AppField
               validators={{
                 onChange: ({ fieldApi, value }) => {
                   if (value !== fieldApi.form.getFieldValue("password")) {
@@ -185,6 +115,9 @@ function SignUpForm() {
                 },
                 onChangeListenTo: ["password"],
               }}
+              children={(field) => (
+                <field.TextField label="Confirm Password" type="password" />
+              )}
               name="confirmPassword"
             />
             <signUpForm.Subscribe<{
