@@ -1,7 +1,9 @@
 "use client";
 
 import { useForm } from "@tanstack/react-form";
-import { FormEvent } from "react";
+import { TriangleAlert } from "lucide-react";
+import { FormEvent, useState } from "react";
+import { redirect } from "next/navigation";
 import Link from "next/link";
 
 import {
@@ -24,21 +26,31 @@ import {
   CardTitle,
   Card,
 } from "@/components/ui/card";
+import { AlertDescription, AlertTitle, Alert } from "@/components/ui/alert";
 import { defaultSignUpValues } from "@/features/auth/utilities/constants";
+import { authClient } from "@/features/auth/client";
 import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 function SignUpForm() {
   const signUpForm = useForm({
-    onSubmit: ({ value }) => {
-      console.log(value);
+    onSubmit: async ({ value }) => {
+      await authClient.signUp.email(value, {
+        onError: (context) => {
+          setServerError(context.error.message);
+        },
+        onSuccess: () => {
+          redirect("/admin");
+        },
+      });
     },
     validators: {
       onSubmit: signUpValidator,
     },
     defaultValues: defaultSignUpValues,
   });
+  const [serverError, setServerError] = useState<string | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -55,6 +67,13 @@ function SignUpForm() {
         </CardDescription>
       </CardHeader>
       <CardContent>
+        {serverError && (
+          <Alert variant="destructive" className="mb-6">
+            <TriangleAlert />
+            <AlertTitle>Unable to create your account</AlertTitle>
+            <AlertDescription>{serverError}</AlertDescription>
+          </Alert>
+        )}
         <form onSubmit={(event) => void handleSubmit(event)}>
           <FieldGroup>
             <signUpForm.Field

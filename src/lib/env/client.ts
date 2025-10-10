@@ -3,7 +3,7 @@ import * as z from "zod";
 
 const clientEnvironmentVariables = createEnv({
   runtimeEnv: {
-    NEXT_PUBLIC_BETTER_AUTH_URL: process.env.BETTER_AUTH_URL,
+    NEXT_PUBLIC_BETTER_AUTH_URL: process.env.NEXT_PUBLIC_BETTER_AUTH_URL,
   },
   client: {
     NEXT_PUBLIC_BETTER_AUTH_URL: z.url(),

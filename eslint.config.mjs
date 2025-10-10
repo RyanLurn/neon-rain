@@ -34,6 +34,11 @@ export default defineConfig(
   perfectionist.configs["recommended-line-length"],
   unicorn.configs.recommended,
   {
+    rules: {
+      "unicorn/no-null": "off",
+    },
+  },
+  {
     plugins: {
       "react-hooks": reactHooks,
     },
