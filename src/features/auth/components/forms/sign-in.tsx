@@ -50,6 +50,12 @@ function SignInForm() {
     signInForm.reset();
   }
 
+  function clearServerError() {
+    if (serverError) {
+      setServerError(null);
+    }
+  }
+
   return (
     <Card>
       <CardHeader>
@@ -64,7 +70,10 @@ function SignInForm() {
             <AlertDescription>{serverError}</AlertDescription>
           </Alert>
         )}
-        <form onSubmit={(event) => void handleSubmit(event)}>
+        <form
+          onSubmit={(event) => void handleSubmit(event)}
+          onFocus={clearServerError}
+        >
           <FieldGroup>
             <signInForm.Field
               children={(field) => (

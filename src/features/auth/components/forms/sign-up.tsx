@@ -57,6 +57,12 @@ function SignUpForm() {
     signUpForm.reset();
   }
 
+  function clearServerError() {
+    if (serverError) {
+      setServerError(null);
+    }
+  }
+
   return (
     <Card>
       <CardHeader>
@@ -73,7 +79,10 @@ function SignUpForm() {
             <AlertDescription>{serverError}</AlertDescription>
           </Alert>
         )}
-        <form onSubmit={(event) => void handleSubmit(event)}>
+        <form
+          onSubmit={(event) => void handleSubmit(event)}
+          onFocus={clearServerError}
+        >
           <FieldGroup>
             <signUpForm.Field
               children={(field) => (
