@@ -32,6 +32,7 @@ function SignUpForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     await signUpForm.handleSubmit();
+    signUpForm.reset();
   }
 
   return (
@@ -47,43 +48,57 @@ function SignUpForm() {
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor="name">Full Name</FieldLabel>
-              <Input
-                placeholder="John Doe"
-                type="text"
+              <signUpForm.Field
+                children={(field) => (
+                  <Input
+                    onChange={(event) => field.handleChange(event.target.value)}
+                    value={field.state.value}
+                    onBlur={field.handleBlur}
+                    placeholder="John Doe"
+                    name={field.name}
+                    type="text"
+                    required
+                  />
+                )}
                 name="name"
-                id="name"
-                required
               />
             </Field>
             <Field>
               <FieldLabel htmlFor="email">Email</FieldLabel>
-              <Input
-                placeholder="m@example.com"
-                type="email"
+              <signUpForm.Field
+                children={(field) => (
+                  <Input
+                    onChange={(event) => field.handleChange(event.target.value)}
+                    placeholder="m@example.com"
+                    value={field.state.value}
+                    onBlur={field.handleBlur}
+                    name={field.name}
+                    type="email"
+                    required
+                  />
+                )}
                 name="email"
-                id="email"
-                required
               />
               <FieldDescription>Enter your best email</FieldDescription>
             </Field>
             <Field>
               <FieldLabel htmlFor="password">Password</FieldLabel>
-              <Input type="password" name="password" id="password" required />
+              <signUpForm.Field
+                children={(field) => (
+                  <Input
+                    onChange={(event) => field.handleChange(event.target.value)}
+                    value={field.state.value}
+                    onBlur={field.handleBlur}
+                    name={field.name}
+                    type="password"
+                    required
+                  />
+                )}
+                name="password"
+              />
               <FieldDescription>
                 Must be at least 8 characters long.
               </FieldDescription>
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="confirm-password">
-                Confirm Password
-              </FieldLabel>
-              <Input
-                name="confirm-password"
-                id="confirm-password"
-                type="password"
-                required
-              />
-              <FieldDescription>Please confirm your password.</FieldDescription>
             </Field>
             <FieldGroup>
               <Field>
