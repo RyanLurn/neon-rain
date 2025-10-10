@@ -1,14 +1,12 @@
 import { useAuthFormContext } from "@/features/auth/hooks/auth-form-context";
-import { FieldDescription, Field } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
 
 function SubmitButton({
   loadingText,
-  children,
   text,
 }: {
-  children: React.ReactNode;
   loadingText: string;
   text: string;
 }) {
@@ -35,9 +33,6 @@ function SubmitButton({
               text
             )}
           </Button>
-          <FieldDescription className="px-6 text-center">
-            {children}
-          </FieldDescription>
         </Field>
       )}
       selector={(state) => ({

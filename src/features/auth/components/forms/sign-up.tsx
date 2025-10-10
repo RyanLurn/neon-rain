@@ -21,8 +21,6 @@ import { defaultSignUpValues } from "@/features/auth/utilities/constants";
 import { useAuthForm } from "@/features/auth/hooks/use-auth-form";
 import { ErrorAlert } from "@/components/utilities/error-alert";
 import { authClient } from "@/features/auth/client";
-import { Spinner } from "@/components/ui/spinner";
-import { Button } from "@/components/ui/button";
 
 function SignUpForm() {
   const signUpForm = useAuthForm({
@@ -120,44 +118,18 @@ function SignUpForm() {
               )}
               name="confirmPassword"
             />
-            <signUpForm.Subscribe<{
-              isSubmitting: boolean;
-              canSubmit: boolean;
-            }>
-              children={({ isSubmitting, canSubmit }) => (
-                <Field>
-                  <Button
-                    aria-disabled={!canSubmit}
-                    disabled={!canSubmit}
-                    type="submit"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Spinner />
-                        Signing up...
-                      </>
-                    ) : (
-                      "Create Account"
-                    )}
-                  </Button>
-                  <FieldDescription className="px-6 text-center">
-                    <span>Already have an account?</span>{" "}
-                    <Link
-                      onNavigate={(event) =>
-                        isSubmitting && event.preventDefault()
-                      }
-                      href="/sign-in"
-                    >
-                      Sign in
-                    </Link>
-                  </FieldDescription>
-                </Field>
-              )}
-              selector={(state) => ({
-                isSubmitting: state.isSubmitting,
-                canSubmit: state.canSubmit,
-              })}
-            />
+            <signUpForm.AppForm>
+              <signUpForm.SubmitButton
+                loadingText="Signing up..."
+                text="Create Account"
+              />
+            </signUpForm.AppForm>
+            <Field>
+              <FieldDescription className="px-6 text-center">
+                <span>Already have an account?</span>{" "}
+                <Link href="/sign-in">Sign in</Link>
+              </FieldDescription>
+            </Field>
           </FieldGroup>
         </form>
       </CardContent>

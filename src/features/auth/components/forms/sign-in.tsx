@@ -17,8 +17,6 @@ import { defaultSignInValues } from "@/features/auth/utilities/constants";
 import { useAuthForm } from "@/features/auth/hooks/use-auth-form";
 import { ErrorAlert } from "@/components/utilities/error-alert";
 import { authClient } from "@/features/auth/client";
-import { Spinner } from "@/components/ui/spinner";
-import { Button } from "@/components/ui/button";
 
 function SignInForm() {
   const signInForm = useAuthForm({
@@ -85,44 +83,18 @@ function SignInForm() {
               }}
               name="password"
             />
-            <signInForm.Subscribe<{
-              isSubmitting: boolean;
-              canSubmit: boolean;
-            }>
-              children={({ isSubmitting, canSubmit }) => (
-                <Field>
-                  <Button
-                    aria-disabled={!canSubmit}
-                    disabled={!canSubmit}
-                    type="submit"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Spinner />
-                        Signing in...
-                      </>
-                    ) : (
-                      "Sign In"
-                    )}
-                  </Button>
-                  <FieldDescription className="px-6 text-center">
-                    <span>Don't have an account?</span>{" "}
-                    <Link
-                      onNavigate={(event) =>
-                        isSubmitting && event.preventDefault()
-                      }
-                      href="/sign-up"
-                    >
-                      Sign up
-                    </Link>
-                  </FieldDescription>
-                </Field>
-              )}
-              selector={(state) => ({
-                isSubmitting: state.isSubmitting,
-                canSubmit: state.canSubmit,
-              })}
-            />
+            <signInForm.AppForm>
+              <signInForm.SubmitButton
+                loadingText="Signing in..."
+                text="Sign in"
+              />
+            </signInForm.AppForm>
+            <Field>
+              <FieldDescription className="px-6 text-center">
+                <span>Don't have an account?</span>{" "}
+                <Link href="/sign-up">Sign up</Link>
+              </FieldDescription>
+            </Field>
           </FieldGroup>
         </form>
       </CardContent>
