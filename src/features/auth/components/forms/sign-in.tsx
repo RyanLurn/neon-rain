@@ -67,7 +67,7 @@ function SignInForm() {
           <FieldGroup>
             <signInForm.AppField
               children={(field) => (
-                <field.TextField label="Email" type="email" />
+                <field.TextField label="Email" type="email" isRequired />
               )}
               validators={{
                 onChange: emailValidator,
@@ -76,7 +76,7 @@ function SignInForm() {
             />
             <signInForm.AppField
               children={(field) => (
-                <field.TextField label="Password" type="password" />
+                <field.TextField label="Password" type="password" isRequired />
               )}
               validators={{
                 onChange: passwordValidator,

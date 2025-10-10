@@ -76,7 +76,7 @@ function SignUpForm() {
           <FieldGroup>
             <signUpForm.AppField
               children={(field) => (
-                <field.TextField label="Full Name" type="text" />
+                <field.TextField label="Full Name" type="text" isRequired />
               )}
               validators={{
                 onChange: nameValidator,
@@ -85,7 +85,7 @@ function SignUpForm() {
             />
             <signUpForm.AppField
               children={(field) => (
-                <field.TextField label="Email" type="email" />
+                <field.TextField label="Email" type="email" isRequired />
               )}
               validators={{
                 onChange: emailValidator,
@@ -94,7 +94,7 @@ function SignUpForm() {
             />
             <signUpForm.AppField
               children={(field) => (
-                <field.TextField label="Password" type="password" />
+                <field.TextField label="Password" type="password" isRequired />
               )}
               validators={{
                 onChange: passwordValidator,
@@ -114,7 +114,11 @@ function SignUpForm() {
                 onChangeListenTo: ["password"],
               }}
               children={(field) => (
-                <field.TextField label="Confirm Password" type="password" />
+                <field.TextField
+                  label="Confirm Password"
+                  type="password"
+                  isRequired
+                />
               )}
               name="confirmPassword"
             />

@@ -5,10 +5,12 @@ import { FieldError, FieldLabel, Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
 function TextField({
+  isRequired,
   label,
   type,
 }: {
   type: HTMLInputTypeAttribute;
+  isRequired: boolean;
   label: string;
 }) {
   const authField = useAuthFieldContext<string>();
@@ -22,9 +24,9 @@ function TextField({
         value={authField.state.value}
         onBlur={authField.handleBlur}
         name={authField.name}
+        required={isRequired}
         id={authField.name}
         type={type}
-        required
       />
       {!authField.state.meta.isValid && (
         <FieldError errors={authField.state.meta.errors}></FieldError>
