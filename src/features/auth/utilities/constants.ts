@@ -1,4 +1,4 @@
-import { SignUpValuesType } from "@/features/auth/types";
+import { SignInValuesType, SignUpValuesType } from "@/features/auth/types";
 
 const defaultSignUpValues: SignUpValuesType = {
   password: "",
@@ -6,4 +6,9 @@ const defaultSignUpValues: SignUpValuesType = {
   name: "",
 };
 
-export { defaultSignUpValues };
+const defaultSignInValues: SignInValuesType = {
+  password: "",
+  email: "",
+};
+
+export { defaultSignUpValues, defaultSignInValues };
