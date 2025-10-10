@@ -7,12 +7,6 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 
 import {
-  passwordValidator,
-  signUpValidator,
-  emailValidator,
-  nameValidator,
-} from "@/features/auth/validators";
-import {
   FieldDescription,
   FieldGroup,
   FieldLabel,
@@ -26,6 +20,11 @@ import {
   CardTitle,
   Card,
 } from "@/components/ui/card";
+import {
+  passwordValidator,
+  emailValidator,
+  nameValidator,
+} from "@/features/auth/validators";
 import { AlertDescription, AlertTitle, Alert } from "@/components/ui/alert";
 import { defaultSignUpValues } from "@/features/auth/utilities/constants";
 import { authClient } from "@/features/auth/client";
@@ -45,10 +44,10 @@ function SignUpForm() {
         },
       });
     },
-    validators: {
-      onSubmit: signUpValidator,
+    defaultValues: {
+      ...defaultSignUpValues,
+      confirmPassword: "",
     },
-    defaultValues: defaultSignUpValues,
   });
   const [serverError, setServerError] = useState<string | null>(null);
 
@@ -146,6 +145,39 @@ function SignUpForm() {
                 onChange: passwordValidator,
               }}
               name="password"
+            />
+            <signUpForm.Field
+              children={(field) => (
+                <Field data-invalid={!field.state.meta.isValid}>
+                  <FieldLabel htmlFor="confirmPassword">
+                    Confirm Password
+                  </FieldLabel>
+                  <Input
+                    onChange={(event) => field.handleChange(event.target.value)}
+                    aria-invalid={!field.state.meta.isValid}
+                    value={field.state.value}
+                    onBlur={field.handleBlur}
+                    name={field.name}
+                    type="password"
+                    required
+                  />
+                  {!field.state.meta.isValid && (
+                    <FieldError errors={field.state.meta.errors}></FieldError>
+                  )}
+                </Field>
+              )}
+              validators={{
+                onChange: ({ fieldApi, value }) => {
+                  if (value !== fieldApi.form.getFieldValue("password")) {
+                    return {
+                      message: "Passwords do not match",
+                    };
+                  }
+                  return undefined;
+                },
+                onChangeListenTo: ["password"],
+              }}
+              name="confirmPassword"
             />
             <FieldGroup>
               <signUpForm.Subscribe<{
