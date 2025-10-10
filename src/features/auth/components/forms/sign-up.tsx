@@ -5,6 +5,13 @@ import { FormEvent } from "react";
 import Link from "next/link";
 
 import {
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldError,
+  Field,
+} from "@/components/ui/field";
+import {
   CardDescription,
   CardContent,
   CardHeader,
@@ -12,11 +19,10 @@ import {
   Card,
 } from "@/components/ui/card";
 import {
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  Field,
-} from "@/components/ui/field";
+  passwordValidator,
+  emailValidator,
+  nameValidator,
+} from "@/features/auth/validators";
 import { defaultSignUpValues } from "@/features/auth/utilities/constants";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -46,12 +52,13 @@ function SignUpForm() {
       <CardContent>
         <form onSubmit={(event) => void handleSubmit(event)}>
           <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="name">Full Name</FieldLabel>
-              <signUpForm.Field
-                children={(field) => (
+            <signUpForm.Field
+              children={(field) => (
+                <Field data-invalid={!field.state.meta.isValid}>
+                  <FieldLabel htmlFor="name">Full Name</FieldLabel>
                   <Input
                     onChange={(event) => field.handleChange(event.target.value)}
+                    aria-invalid={!field.state.meta.isValid}
                     value={field.state.value}
                     onBlur={field.handleBlur}
                     placeholder="John Doe"
@@ -59,16 +66,23 @@ function SignUpForm() {
                     type="text"
                     required
                   />
-                )}
-                name="name"
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="email">Email</FieldLabel>
-              <signUpForm.Field
-                children={(field) => (
+                  {!field.state.meta.isValid && (
+                    <FieldError errors={field.state.meta.errors}></FieldError>
+                  )}
+                </Field>
+              )}
+              validators={{
+                onBlur: nameValidator,
+              }}
+              name="name"
+            />
+            <signUpForm.Field
+              children={(field) => (
+                <Field data-invalid={!field.state.meta.isValid}>
+                  <FieldLabel htmlFor="email">Email</FieldLabel>
                   <Input
                     onChange={(event) => field.handleChange(event.target.value)}
+                    aria-invalid={!field.state.meta.isValid}
                     placeholder="m@example.com"
                     value={field.state.value}
                     onBlur={field.handleBlur}
@@ -76,30 +90,39 @@ function SignUpForm() {
                     type="email"
                     required
                   />
-                )}
-                name="email"
-              />
-              <FieldDescription>Enter your best email</FieldDescription>
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="password">Password</FieldLabel>
-              <signUpForm.Field
-                children={(field) => (
+                  {!field.state.meta.isValid && (
+                    <FieldError errors={field.state.meta.errors}></FieldError>
+                  )}
+                </Field>
+              )}
+              validators={{
+                onBlur: emailValidator,
+              }}
+              name="email"
+            />
+            <signUpForm.Field
+              children={(field) => (
+                <Field data-invalid={!field.state.meta.isValid}>
+                  <FieldLabel htmlFor="password">Password</FieldLabel>
                   <Input
                     onChange={(event) => field.handleChange(event.target.value)}
+                    aria-invalid={!field.state.meta.isValid}
                     value={field.state.value}
                     onBlur={field.handleBlur}
                     name={field.name}
                     type="password"
                     required
                   />
-                )}
-                name="password"
-              />
-              <FieldDescription>
-                Must be at least 8 characters long.
-              </FieldDescription>
-            </Field>
+                  {!field.state.meta.isValid && (
+                    <FieldError errors={field.state.meta.errors}></FieldError>
+                  )}
+                </Field>
+              )}
+              validators={{
+                onBlur: passwordValidator,
+              }}
+              name="password"
+            />
             <FieldGroup>
               <Field>
                 <Button type="submit">Create Account</Button>

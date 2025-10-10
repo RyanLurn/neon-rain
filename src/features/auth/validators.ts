@@ -1,9 +1,19 @@
 import * as z from "zod";
 
+const nameValidator = z
+  .string()
+  .min(3, "Name must be at least 3 characters long");
+
+const emailValidator = z.email("Invalid email");
+
+const passwordValidator = z
+  .string()
+  .min(8, "Password must be at least 8 characters long");
+
 const signUpValidator = z.object({
-  password: z.string().min(8, "Password must be at least 8 characters long"),
-  name: z.string().min(3, "Name must be at least 3 characters long"),
-  email: z.email("Invalid email"),
+  password: passwordValidator,
+  email: emailValidator,
+  name: nameValidator,
 });
 
-export { signUpValidator };
+export { passwordValidator, signUpValidator, emailValidator, nameValidator };
