@@ -5,6 +5,12 @@ import { FormEvent } from "react";
 import Link from "next/link";
 
 import {
+  passwordValidator,
+  signUpValidator,
+  emailValidator,
+  nameValidator,
+} from "@/features/auth/validators";
+import {
   FieldDescription,
   FieldGroup,
   FieldLabel,
@@ -18,12 +24,8 @@ import {
   CardTitle,
   Card,
 } from "@/components/ui/card";
-import {
-  passwordValidator,
-  emailValidator,
-  nameValidator,
-} from "@/features/auth/validators";
 import { defaultSignUpValues } from "@/features/auth/utilities/constants";
+import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -31,6 +33,9 @@ function SignUpForm() {
   const signUpForm = useForm({
     onSubmit: ({ value }) => {
       console.log(value);
+    },
+    validators: {
+      onSubmit: signUpValidator,
     },
     defaultValues: defaultSignUpValues,
   });
@@ -124,16 +129,44 @@ function SignUpForm() {
               name="password"
             />
             <FieldGroup>
-              <Field>
-                <Button type="submit">Create Account</Button>
-                <Button variant="outline" type="button">
-                  Sign up with Google
-                </Button>
-                <FieldDescription className="px-6 text-center">
-                  <span>Already have an account?</span>{" "}
-                  <Link href="/sign-in">Sign in</Link>
-                </FieldDescription>
-              </Field>
+              <signUpForm.Subscribe<{
+                isSubmitting: boolean;
+                canSubmit: boolean;
+              }>
+                children={({ isSubmitting, canSubmit }) => (
+                  <Field>
+                    <Button
+                      aria-disabled={!canSubmit}
+                      disabled={!canSubmit}
+                      type="submit"
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <Spinner />
+                          Signing up...
+                        </>
+                      ) : (
+                        "Create Account"
+                      )}
+                    </Button>
+                    <FieldDescription className="px-6 text-center">
+                      <span>Already have an account?</span>{" "}
+                      <Link
+                        onNavigate={(event) =>
+                          isSubmitting && event.preventDefault()
+                        }
+                        href="/sign-in"
+                      >
+                        Sign in
+                      </Link>
+                    </FieldDescription>
+                  </Field>
+                )}
+                selector={(state) => ({
+                  isSubmitting: state.isSubmitting,
+                  canSubmit: state.canSubmit,
+                })}
+              />
             </FieldGroup>
           </FieldGroup>
         </form>
