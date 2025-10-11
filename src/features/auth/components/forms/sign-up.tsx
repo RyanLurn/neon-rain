@@ -106,7 +106,7 @@ function SignUpForm() {
               name="confirmPassword"
             />
             <signUpForm.AppForm>
-              <signUpForm.SubmitButton
+              <signUpForm.AuthSubmitButton
                 loadingText="Signing up..."
                 text="Create Account"
               />

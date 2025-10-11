@@ -4,7 +4,7 @@ import {
   authFieldContext,
   authFormContext,
 } from "@/features/auth/hooks/auth-form-context";
-import { SubmitButton } from "@/features/auth/components/forms/submit-button";
+import { AuthSubmitButton } from "@/features/auth/components/fields/submit-button";
 import { AuthTextField } from "@/features/auth/components/fields/text";
 
 const {
@@ -12,8 +12,8 @@ const {
   useAppForm: useAuthForm,
   withForm: withAuthForm,
 } = createFormHook({
+  formComponents: { AuthSubmitButton },
   fieldComponents: { AuthTextField },
-  formComponents: { SubmitButton },
   fieldContext: authFieldContext,
   formContext: authFormContext,
 });

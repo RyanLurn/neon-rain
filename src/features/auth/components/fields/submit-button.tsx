@@ -3,7 +3,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 
-function SubmitButton({
+function AuthSubmitButton({
   loadingText,
   text,
 }: {
@@ -43,4 +43,4 @@ function SubmitButton({
   );
 }
 
-export { SubmitButton };
+export { AuthSubmitButton };

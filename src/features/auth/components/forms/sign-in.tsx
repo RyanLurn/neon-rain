@@ -70,7 +70,7 @@ function SignInForm() {
               form={signInForm}
             />
             <signInForm.AppForm>
-              <signInForm.SubmitButton
+              <signInForm.AuthSubmitButton
                 loadingText="Signing in..."
                 text="Sign in"
               />
