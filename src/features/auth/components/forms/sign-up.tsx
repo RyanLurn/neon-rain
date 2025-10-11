@@ -37,7 +37,7 @@ function SignUpForm() {
             setServerError(context.error.message);
           },
           onSuccess: () => {
-            redirect("/sign-up/verify");
+            redirect("/sign-up/verify-email");
           },
         }
       );
