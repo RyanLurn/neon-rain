@@ -46,7 +46,6 @@ function SignInForm() {
     event.preventDefault();
     setIsDisabled(true);
     await signInForm.handleSubmit();
-    signInForm.reset();
     setIsDisabled(false);
   }
 

@@ -50,7 +50,6 @@ function SignUpForm() {
     event.preventDefault();
     setIsDisabled(true);
     await signUpForm.handleSubmit();
-    signUpForm.reset();
     setIsDisabled(false);
   }
 
