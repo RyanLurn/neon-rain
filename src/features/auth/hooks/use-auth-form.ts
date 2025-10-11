@@ -7,11 +7,15 @@ import {
 import { SubmitButton } from "@/features/auth/components/forms/submit-button";
 import { TextField } from "@/features/auth/components/fields/text";
 
-const { useAppForm: useAuthForm } = createFormHook({
+const {
+  withFieldGroup: withAuthFieldGroup,
+  useAppForm: useAuthForm,
+  withForm: withAuthForm,
+} = createFormHook({
   formComponents: { SubmitButton },
   fieldContext: authFieldContext,
   fieldComponents: { TextField },
   formContext: authFormContext,
 });
 
-export { useAuthForm };
+export { withAuthFieldGroup, withAuthForm, useAuthForm };

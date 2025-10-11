@@ -11,7 +11,7 @@ import {
   CardTitle,
   Card,
 } from "@/components/ui/card";
-import { passwordValidator, emailValidator } from "@/features/auth/validators";
+import { AuthCredentialFieldGroup } from "@/features/auth/components/fields/credential";
 import { FieldDescription, FieldGroup, Field } from "@/components/ui/field";
 import { defaultSignInValues } from "@/features/auth/utilities/constants";
 import { useAuthForm } from "@/features/auth/hooks/use-auth-form";
@@ -65,23 +65,9 @@ function SignInForm() {
           onFocus={clearServerError}
         >
           <FieldGroup>
-            <signInForm.AppField
-              children={(field) => (
-                <field.TextField label="Email" type="email" isRequired />
-              )}
-              validators={{
-                onChange: emailValidator,
-              }}
-              name="email"
-            />
-            <signInForm.AppField
-              children={(field) => (
-                <field.TextField label="Password" type="password" isRequired />
-              )}
-              validators={{
-                onChange: passwordValidator,
-              }}
-              name="password"
+            <AuthCredentialFieldGroup
+              fields={{ password: "password", email: "email" }}
+              form={signInForm}
             />
             <signInForm.AppForm>
               <signInForm.SubmitButton

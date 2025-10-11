@@ -11,15 +11,12 @@ import {
   CardTitle,
   Card,
 } from "@/components/ui/card";
-import {
-  passwordValidator,
-  emailValidator,
-  nameValidator,
-} from "@/features/auth/validators";
+import { AuthCredentialFieldGroup } from "@/features/auth/components/fields/credential";
 import { FieldDescription, FieldGroup, Field } from "@/components/ui/field";
 import { defaultSignUpValues } from "@/features/auth/utilities/constants";
 import { useAuthForm } from "@/features/auth/hooks/use-auth-form";
 import { ErrorAlert } from "@/components/utilities/error-alert";
+import { nameValidator } from "@/features/auth/validators";
 import { authClient } from "@/features/auth/client";
 
 function SignUpForm() {
@@ -83,23 +80,9 @@ function SignUpForm() {
               }}
               name="name"
             />
-            <signUpForm.AppField
-              children={(field) => (
-                <field.TextField label="Email" type="email" isRequired />
-              )}
-              validators={{
-                onChange: emailValidator,
-              }}
-              name="email"
-            />
-            <signUpForm.AppField
-              children={(field) => (
-                <field.TextField label="Password" type="password" isRequired />
-              )}
-              validators={{
-                onChange: passwordValidator,
-              }}
-              name="password"
+            <AuthCredentialFieldGroup
+              fields={{ password: "password", email: "email" }}
+              form={signUpForm}
             />
             <signUpForm.AppField
               validators={{
