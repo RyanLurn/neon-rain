@@ -33,7 +33,7 @@ export default function RootLayout({
       >
         <AppProviders>
           <ModeToggle className="fixed top-3 right-3 z-50" />
-          {children}
+          <div className="h-screen w-screen">{children}</div>
         </AppProviders>
       </body>
     </html>
