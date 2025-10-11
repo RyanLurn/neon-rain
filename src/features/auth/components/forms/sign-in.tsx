@@ -26,18 +26,23 @@ import { authClient } from "@/features/auth/client";
 function SignInForm() {
   const signInForm = useAuthForm({
     onSubmit: async ({ value }) => {
-      await authClient.signIn.email(value, {
-        onError: (context) => {
-          if (context.error.status === 403) {
-            redirect("/sign-in/verify-email");
-          } else {
-            setServerError(context.error.message);
-          }
+      await authClient.signIn.email(
+        {
+          ...value,
+          callbackURL: "/admin",
         },
-        onSuccess: () => {
-          redirect("/admin");
-        },
-      });
+        {
+          onError: (context) => {
+            if (context.error.status === 403) {
+              redirect(
+                `/sign-in/verify-email?email=${encodeURIComponent(value.email)}`
+              );
+            } else {
+              setServerError(context.error.message);
+            }
+          },
+        }
+      );
     },
     defaultValues: defaultSignInValues,
   });

@@ -33,11 +33,13 @@ function SignUpForm() {
           callbackURL: "/admin",
         },
         {
+          onSuccess: () => {
+            redirect(
+              `/sign-up/verify-email?email=${encodeURIComponent(value.email)}`
+            );
+          },
           onError: (context) => {
             setServerError(context.error.message);
-          },
-          onSuccess: () => {
-            redirect("/sign-up/verify-email");
           },
         }
       );
