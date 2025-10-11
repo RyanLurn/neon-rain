@@ -8,7 +8,7 @@ const AuthCredentialFieldGroup = withAuthFieldGroup({
       <>
         <group.AppField
           children={(field) => (
-            <field.TextField label="Email" type="email" isRequired />
+            <field.AuthTextField label="Email" type="email" isRequired />
           )}
           validators={{
             onChange: emailValidator,
@@ -17,7 +17,7 @@ const AuthCredentialFieldGroup = withAuthFieldGroup({
         />
         <group.AppField
           children={(field) => (
-            <field.TextField label="Password" type="password" isRequired />
+            <field.AuthTextField label="Password" type="password" isRequired />
           )}
           validators={{
             onChange: passwordValidator,

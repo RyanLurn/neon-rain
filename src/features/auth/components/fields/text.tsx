@@ -4,7 +4,7 @@ import { useAuthFieldContext } from "@/features/auth/hooks/auth-form-context";
 import { FieldError, FieldLabel, Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
-function TextField({
+function AuthTextField({
   isRequired,
   label,
   type,
@@ -35,4 +35,4 @@ function TextField({
   );
 }
 
-export { TextField };
+export { AuthTextField };

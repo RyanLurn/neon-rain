@@ -73,7 +73,7 @@ function SignUpForm() {
           <FieldGroup>
             <signUpForm.AppField
               children={(field) => (
-                <field.TextField label="Full Name" type="text" isRequired />
+                <field.AuthTextField label="Full Name" type="text" isRequired />
               )}
               validators={{
                 onChange: nameValidator,
@@ -97,7 +97,7 @@ function SignUpForm() {
                 onChangeListenTo: ["password"],
               }}
               children={(field) => (
-                <field.TextField
+                <field.AuthTextField
                   label="Confirm Password"
                   type="password"
                   isRequired
