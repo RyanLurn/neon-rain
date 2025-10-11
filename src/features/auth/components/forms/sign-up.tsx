@@ -11,8 +11,13 @@ import {
   CardTitle,
   Card,
 } from "@/components/ui/card";
+import {
+  FieldDescription,
+  FieldGroup,
+  FieldSet,
+  Field,
+} from "@/components/ui/field";
 import { AuthCredentialFieldGroup } from "@/features/auth/components/fields/credential";
-import { FieldDescription, FieldGroup, Field } from "@/components/ui/field";
 import { defaultSignUpValues } from "@/features/auth/utilities/constants";
 import { useAuthForm } from "@/features/auth/hooks/use-auth-form";
 import { ErrorAlert } from "@/components/utilities/error-alert";
@@ -70,54 +75,62 @@ function SignUpForm() {
           onSubmit={(event) => void handleSubmit(event)}
           onFocus={clearServerError}
         >
-          <FieldGroup>
-            <signUpForm.AppField
-              children={(field) => (
-                <field.AuthTextField label="Full Name" type="text" isRequired />
-              )}
-              validators={{
-                onChange: nameValidator,
-              }}
-              name="name"
-            />
-            <AuthCredentialFieldGroup
-              fields={{ password: "password", email: "email" }}
-              form={signUpForm}
-            />
-            <signUpForm.AppField
-              validators={{
-                onChange: ({ fieldApi, value }) => {
-                  if (value !== fieldApi.form.getFieldValue("password")) {
-                    return {
-                      message: "Passwords do not match",
-                    };
-                  }
-                  return undefined;
-                },
-                onChangeListenTo: ["password"],
-              }}
-              children={(field) => (
-                <field.AuthTextField
-                  label="Confirm Password"
-                  type="password"
-                  isRequired
-                />
-              )}
-              name="confirmPassword"
-            />
-            <signUpForm.AppForm>
-              <signUpForm.AuthSubmitButton
-                loadingText="Signing up..."
-                text="Create Account"
+          <FieldSet>
+            <FieldGroup>
+              <signUpForm.AppField
+                children={(field) => (
+                  <field.AuthTextField
+                    label="Full Name"
+                    type="text"
+                    isRequired
+                  />
+                )}
+                validators={{
+                  onChange: nameValidator,
+                }}
+                name="name"
               />
-            </signUpForm.AppForm>
-            <Field>
-              <FieldDescription className="px-6 text-center">
-                <span>Already have an account?</span>{" "}
-                <Link href="/sign-in">Sign in</Link>
-              </FieldDescription>
-            </Field>
-          </FieldGroup>
+              <AuthCredentialFieldGroup
+                fields={{ password: "password", email: "email" }}
+                form={signUpForm}
+              />
+              <signUpForm.AppField
+                validators={{
+                  onChange: ({ fieldApi, value }) => {
+                    if (value !== fieldApi.form.getFieldValue("password")) {
+                      return {
+                        message: "Passwords do not match",
+                      };
+                    }
+                    return undefined;
+                  },
+                  onChangeListenTo: ["password"],
+                }}
+                children={(field) => (
+                  <field.AuthTextField
+                    label="Confirm Password"
+                    type="password"
+                    isRequired
+                  />
+                )}
+                name="confirmPassword"
+              />
+            </FieldGroup>
+            <FieldGroup>
+              <signUpForm.AppForm>
+                <signUpForm.AuthSubmitButton
+                  loadingText="Signing up..."
+                  text="Create Account"
+                />
+              </signUpForm.AppForm>
+              <Field>
+                <FieldDescription className="px-6 text-center">
+                  <span>Already have an account?</span>{" "}
+                  <Link href="/sign-in">Sign in</Link>
+                </FieldDescription>
+              </Field>
+            </FieldGroup>
+          </FieldSet>
         </form>
       </CardContent>
     </Card>

@@ -11,8 +11,13 @@ import {
   CardTitle,
   Card,
 } from "@/components/ui/card";
+import {
+  FieldDescription,
+  FieldGroup,
+  FieldSet,
+  Field,
+} from "@/components/ui/field";
 import { AuthCredentialFieldGroup } from "@/features/auth/components/fields/credential";
-import { FieldDescription, FieldGroup, Field } from "@/components/ui/field";
 import { defaultSignInValues } from "@/features/auth/utilities/constants";
 import { useAuthForm } from "@/features/auth/hooks/use-auth-form";
 import { ErrorAlert } from "@/components/utilities/error-alert";
@@ -64,24 +69,28 @@ function SignInForm() {
           onSubmit={(event) => void handleSubmit(event)}
           onFocus={clearServerError}
         >
-          <FieldGroup>
-            <AuthCredentialFieldGroup
-              fields={{ password: "password", email: "email" }}
-              form={signInForm}
-            />
-            <signInForm.AppForm>
-              <signInForm.AuthSubmitButton
-                loadingText="Signing in..."
-                text="Sign in"
+          <FieldSet>
+            <FieldGroup>
+              <AuthCredentialFieldGroup
+                fields={{ password: "password", email: "email" }}
+                form={signInForm}
               />
-            </signInForm.AppForm>
-            <Field>
-              <FieldDescription className="px-6 text-center">
-                <span>Don't have an account?</span>{" "}
-                <Link href="/sign-up">Sign up</Link>
-              </FieldDescription>
-            </Field>
-          </FieldGroup>
+            </FieldGroup>
+            <FieldGroup>
+              <signInForm.AppForm>
+                <signInForm.AuthSubmitButton
+                  loadingText="Signing in..."
+                  text="Sign in"
+                />
+              </signInForm.AppForm>
+              <Field>
+                <FieldDescription className="px-6 text-center">
+                  <span>Don't have an account?</span>{" "}
+                  <Link href="/sign-up">Sign up</Link>
+                </FieldDescription>
+              </Field>
+            </FieldGroup>
+          </FieldSet>
         </form>
       </CardContent>
     </Card>
