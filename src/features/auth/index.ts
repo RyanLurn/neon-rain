@@ -1,23 +1,28 @@
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
+import { getTestMessageUrl } from "nodemailer";
 import { betterAuth } from "better-auth";
 
 import { serverEnvironmentVariables } from "@/lib/env/server";
-import { transporter } from "@/features/email/transporter";
+import { getTransporter } from "@/features/email/transporter";
 import { database } from "@/database/connection";
 
 const auth = betterAuth({
   emailVerification: {
     sendVerificationEmail: async ({ user, url }) => {
       try {
-        const result = await transporter.sendMail({
-          html: `<p>Please click this link to verify your email: <a href="${url}">${url}</a></p>`,
+        const transporter = await getTransporter();
+        await transporter.verify();
+        const info = await transporter.sendMail({
+          html: `<p>Please click this link to verify your email: <a href="${url}" target="_blank">${url}</a></p>`,
           text: `Please click this link to verify your email: ${url}`,
           subject: "Verify your email address",
           from: "support@neonrain.com",
           to: user.email,
         });
-        console.log("Verification email sent:", result);
+        if (process.env.NODE_ENV !== "production") {
+          console.log("Preview URL:", getTestMessageUrl(info));
+        }
       } catch (error) {
         console.error("Failed to send verification email:", error);
       }
