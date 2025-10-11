@@ -6,10 +6,12 @@ import { Input } from "@/components/ui/input";
 
 function AuthTextField({
   isRequired,
+  isDisabled,
   label,
   type,
 }: {
   type: HTMLInputTypeAttribute;
+  isDisabled: boolean;
   isRequired: boolean;
   label: string;
 }) {
@@ -25,6 +27,7 @@ function AuthTextField({
         onBlur={authField.handleBlur}
         name={authField.name}
         required={isRequired}
+        disabled={isDisabled}
         id={authField.name}
         type={type}
       />

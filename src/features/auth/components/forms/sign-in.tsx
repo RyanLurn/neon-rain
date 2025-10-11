@@ -38,11 +38,16 @@ function SignInForm() {
     defaultValues: defaultSignInValues,
   });
   const [serverError, setServerError] = useState<string | null>(null);
+  // We manage the disabled state with React instead of TanStack Form's isSubmitting
+  // Because we need to wait for Next.js redirect(), not just the form submission
+  const [isDisabled, setIsDisabled] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setIsDisabled(true);
     await signInForm.handleSubmit();
     signInForm.reset();
+    setIsDisabled(false);
   }
 
   function clearServerError() {
@@ -73,6 +78,7 @@ function SignInForm() {
             <FieldGroup>
               <AuthCredentialFieldGroup
                 fields={{ password: "password", email: "email" }}
+                isDisabled={isDisabled}
                 form={signInForm}
               />
             </FieldGroup>
@@ -80,6 +86,7 @@ function SignInForm() {
               <signInForm.AppForm>
                 <signInForm.AuthSubmitButton
                   loadingText="Signing in..."
+                  isDisabled={isDisabled}
                   text="Sign in"
                 />
               </signInForm.AppForm>

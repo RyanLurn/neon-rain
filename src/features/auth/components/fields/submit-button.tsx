@@ -5,8 +5,10 @@ import { Field } from "@/components/ui/field";
 
 function AuthSubmitButton({
   loadingText,
+  isDisabled,
   text,
 }: {
+  isDisabled: boolean;
   loadingText: string;
   text: string;
 }) {
@@ -14,17 +16,16 @@ function AuthSubmitButton({
 
   return (
     <authForm.Subscribe<{
-      isSubmitting: boolean;
       canSubmit: boolean;
     }>
-      children={({ isSubmitting, canSubmit }) => (
+      children={({ canSubmit }) => (
         <Field>
           <Button
-            aria-disabled={!canSubmit}
-            disabled={!canSubmit}
+            aria-disabled={!canSubmit || isDisabled}
+            disabled={!canSubmit || isDisabled}
             type="submit"
           >
-            {isSubmitting ? (
+            {isDisabled ? (
               <>
                 <Spinner />
                 {loadingText}
@@ -36,7 +37,6 @@ function AuthSubmitButton({
         </Field>
       )}
       selector={(state) => ({
-        isSubmitting: state.isSubmitting,
         canSubmit: state.canSubmit,
       })}
     />
