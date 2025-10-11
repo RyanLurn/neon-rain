@@ -11,6 +11,7 @@ const auth = betterAuth({
     sendVerificationEmail: async ({ user, url }) => {
       try {
         const result = await transporter.sendMail({
+          html: `<p>Please click this link to verify your email: <a href="${url}">${url}</a></p>`,
           text: `Please click this link to verify your email: ${url}`,
           subject: "Verify your email address",
           from: "support@neonrain.com",
