@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { redirect } from "next/navigation";
 import Link from "next/link";
 
 import {
@@ -27,14 +26,17 @@ import { authClient } from "@/features/auth/client";
 function SignUpForm() {
   const signUpForm = useAuthForm({
     onSubmit: async ({ value }) => {
-      await authClient.signUp.email(value, {
-        onError: (context) => {
-          setServerError(context.error.message);
+      await authClient.signUp.email(
+        {
+          ...value,
+          callbackURL: "/admin",
         },
-        onSuccess: () => {
-          redirect("/admin");
-        },
-      });
+        {
+          onError: (context) => {
+            setServerError(context.error.message);
+          },
+        }
+      );
     },
     defaultValues: {
       ...defaultSignUpValues,
