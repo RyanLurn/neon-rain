@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { redirect } from "next/navigation";
 import Link from "next/link";
 
 import {
@@ -34,6 +35,9 @@ function SignUpForm() {
         {
           onError: (context) => {
             setServerError(context.error.message);
+          },
+          onSuccess: () => {
+            redirect("/sign-up/verify");
           },
         }
       );
