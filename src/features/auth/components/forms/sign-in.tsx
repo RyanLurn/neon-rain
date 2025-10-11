@@ -28,7 +28,11 @@ function SignInForm() {
     onSubmit: async ({ value }) => {
       await authClient.signIn.email(value, {
         onError: (context) => {
-          setServerError(context.error.message);
+          if (context.error.status === 403) {
+            redirect("/sign-in/verify-email");
+          } else {
+            setServerError(context.error.message);
+          }
         },
         onSuccess: () => {
           redirect("/admin");

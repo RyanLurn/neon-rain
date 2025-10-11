@@ -13,7 +13,8 @@
     "lint:fix": "eslint --cache --fix",
     "auth:generate": "pnpm dlx @better-auth/cli generate --output ./src/database/schema/auth.ts --config ./src/features/auth/index.ts",
     "db:generate": "drizzle-kit generate --config ./src/database/drizzle.config.ts",
-    "db:migrate": "drizzle-kit migrate --config ./src/database/drizzle.config.ts"
+    "db:migrate": "drizzle-kit migrate --config ./src/database/drizzle.config.ts",
+    "typegen": "next typegen"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.2",
