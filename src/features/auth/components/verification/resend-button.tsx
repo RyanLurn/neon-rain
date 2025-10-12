@@ -18,9 +18,11 @@ function ResendButton() {
 
   useEffect(() => {
     if (cooldown <= 0) return;
-    const interval = setInterval(() => dispatch("tick"), 1000);
-    return () => clearInterval(interval);
-  }, [cooldown, dispatch]);
+    const timeout = setTimeout(() => dispatch("tick"), 1000);
+    return () => {
+      clearTimeout(timeout);
+    };
+  }, [dispatch, cooldown]);
 
   const email = searchParameters.get("email");
 
