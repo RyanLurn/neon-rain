@@ -1,6 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 
 import { authClient } from "@/features/auth/client";
 import { Spinner } from "@/components/ui/spinner";
@@ -8,23 +9,35 @@ import { Button } from "@/components/ui/button";
 
 function ResendButton() {
   const searchParameters = useSearchParams();
+  const [isPending, setIsPending] = useState(false);
+
   const email = searchParameters.get("email");
 
   async function resendVerificationEmail() {
     if (!email) return;
 
+    setIsPending(true);
     await authClient.sendVerificationEmail({
       callbackURL: "/admin",
       email,
     });
+    setIsPending(false);
   }
 
   return (
     <Button
       onClick={() => void resendVerificationEmail()}
       className="self-center"
+      disabled={isPending}
     >
-      Resend verification email
+      {isPending ? (
+        <>
+          <Spinner />
+          Resending, please wait...
+        </>
+      ) : (
+        "Resend verification email"
+      )}
     </Button>
   );
 }
