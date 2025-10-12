@@ -1,12 +1,12 @@
 import { SignInValuesType, SignUpValuesType } from "@/features/auth/types";
 
-const defaultSignUpValues: SignUpValuesType = {
+const DEFAULT_SIGN_UP_VALUES: SignUpValuesType = {
   password: "",
   email: "",
   name: "",
 };
 
-const defaultSignInValues: SignInValuesType = {
+const DEFAULT_SIGN_IN_VALUES: SignInValuesType = {
   password: "",
   email: "",
 };
@@ -16,6 +16,6 @@ const EMAIL_VERIFICATION_COOLDOWN_SECONDS =
 
 export {
   EMAIL_VERIFICATION_COOLDOWN_SECONDS,
-  defaultSignUpValues,
-  defaultSignInValues,
+  DEFAULT_SIGN_UP_VALUES,
+  DEFAULT_SIGN_IN_VALUES,
 };

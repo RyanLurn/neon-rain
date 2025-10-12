@@ -18,7 +18,7 @@ import {
   Field,
 } from "@/components/ui/field";
 import { AuthCredentialFieldGroup } from "@/features/auth/components/fields/credential";
-import { defaultSignUpValues } from "@/features/auth/utilities/constants";
+import { DEFAULT_SIGN_UP_VALUES } from "@/features/auth/utilities/constants";
 import { useAuthForm } from "@/features/auth/hooks/use-auth-form";
 import { ErrorAlert } from "@/components/utilities/error-alert";
 import { nameValidator } from "@/features/auth/validators";
@@ -45,7 +45,7 @@ function SignUpForm() {
       );
     },
     defaultValues: {
-      ...defaultSignUpValues,
+      ...DEFAULT_SIGN_UP_VALUES,
       confirmPassword: "",
     },
   });
