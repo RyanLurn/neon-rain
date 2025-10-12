@@ -11,4 +11,11 @@ const defaultSignInValues: SignInValuesType = {
   email: "",
 };
 
-export { defaultSignUpValues, defaultSignInValues };
+const EMAIL_VERIFICATION_COOLDOWN_SECONDS =
+  process.env.NODE_ENV === "production" ? 60 : 5;
+
+export {
+  EMAIL_VERIFICATION_COOLDOWN_SECONDS,
+  defaultSignUpValues,
+  defaultSignInValues,
+};
