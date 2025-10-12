@@ -18,7 +18,7 @@ import {
   Field,
 } from "@/components/ui/field";
 import { AuthCredentialFieldGroup } from "@/features/auth/components/fields/credential";
-import { defaultSignInValues } from "@/features/auth/utilities/constants";
+import { DEFAULT_SIGN_IN_VALUES } from "@/features/auth/utilities/constants";
 import { useAuthForm } from "@/features/auth/hooks/use-auth-form";
 import { ErrorAlert } from "@/components/utilities/error-alert";
 import { authClient } from "@/features/auth/client";
@@ -26,16 +26,25 @@ import { authClient } from "@/features/auth/client";
 function SignInForm() {
   const signInForm = useAuthForm({
     onSubmit: async ({ value }) => {
-      await authClient.signIn.email(value, {
-        onError: (context) => {
-          setServerError(context.error.message);
+      await authClient.signIn.email(
+        {
+          ...value,
+          callbackURL: "/admin",
         },
-        onSuccess: () => {
-          redirect("/admin");
-        },
-      });
+        {
+          onError: (context) => {
+            if (context.error.status === 403) {
+              redirect(
+                `/sign-in/verify-email?email=${encodeURIComponent(value.email)}`
+              );
+            } else {
+              setServerError(context.error.message);
+            }
+          },
+        }
+      );
     },
-    defaultValues: defaultSignInValues,
+    defaultValues: DEFAULT_SIGN_IN_VALUES,
   });
   const [serverError, setServerError] = useState<string | null>(null);
   // We manage the disabled state with React instead of TanStack Form's isSubmitting

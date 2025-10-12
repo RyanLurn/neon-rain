@@ -1,5 +1,5 @@
 import { passwordValidator, emailValidator } from "@/features/auth/validators";
-import { defaultSignInValues } from "@/features/auth/utilities/constants";
+import { DEFAULT_SIGN_IN_VALUES } from "@/features/auth/utilities/constants";
 import { withAuthFieldGroup } from "@/features/auth/hooks/use-auth-form";
 
 const AuthCredentialFieldGroup = withAuthFieldGroup({
@@ -37,10 +37,10 @@ const AuthCredentialFieldGroup = withAuthFieldGroup({
       </>
     );
   },
+  defaultValues: DEFAULT_SIGN_IN_VALUES,
   props: {
     isDisabled: false,
   },
-  defaultValues: defaultSignInValues,
 });
 
 export { AuthCredentialFieldGroup };

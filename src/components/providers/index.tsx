@@ -1,4 +1,5 @@
 import { ThemeProvider } from "@/components/providers/theme";
+import { Toaster } from "@/components/ui/sonner";
 
 function AppProviders({ children }: { children: React.ReactNode }) {
   return (
@@ -9,6 +10,7 @@ function AppProviders({ children }: { children: React.ReactNode }) {
       enableSystem
     >
       {children}
+      <Toaster closeButton richColors />
     </ThemeProvider>
   );
 }

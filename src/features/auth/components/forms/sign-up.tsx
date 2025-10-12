@@ -18,7 +18,7 @@ import {
   Field,
 } from "@/components/ui/field";
 import { AuthCredentialFieldGroup } from "@/features/auth/components/fields/credential";
-import { defaultSignUpValues } from "@/features/auth/utilities/constants";
+import { DEFAULT_SIGN_UP_VALUES } from "@/features/auth/utilities/constants";
 import { useAuthForm } from "@/features/auth/hooks/use-auth-form";
 import { ErrorAlert } from "@/components/utilities/error-alert";
 import { nameValidator } from "@/features/auth/validators";
@@ -27,17 +27,25 @@ import { authClient } from "@/features/auth/client";
 function SignUpForm() {
   const signUpForm = useAuthForm({
     onSubmit: async ({ value }) => {
-      await authClient.signUp.email(value, {
-        onError: (context) => {
-          setServerError(context.error.message);
+      await authClient.signUp.email(
+        {
+          ...value,
+          callbackURL: "/admin",
         },
-        onSuccess: () => {
-          redirect("/admin");
-        },
-      });
+        {
+          onSuccess: () => {
+            redirect(
+              `/sign-up/verify-email?email=${encodeURIComponent(value.email)}`
+            );
+          },
+          onError: (context) => {
+            setServerError(context.error.message);
+          },
+        }
+      );
     },
     defaultValues: {
-      ...defaultSignUpValues,
+      ...DEFAULT_SIGN_UP_VALUES,
       confirmPassword: "",
     },
   });
