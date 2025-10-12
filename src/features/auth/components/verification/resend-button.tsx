@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
 
 import { authClient } from "@/features/auth/client";
 import { Spinner } from "@/components/ui/spinner";
@@ -17,10 +18,20 @@ function ResendButton() {
     if (!email) return;
 
     setIsPending(true);
-    await authClient.sendVerificationEmail({
-      callbackURL: "/admin",
-      email,
-    });
+    await authClient.sendVerificationEmail(
+      {
+        callbackURL: "/admin",
+        email,
+      },
+      {
+        onSuccess: () => {
+          toast.success("Verification email sent. Please check your email.");
+        },
+        onError: (context) => {
+          toast.error(context.error.message);
+        },
+      }
+    );
     setIsPending(false);
   }
 
