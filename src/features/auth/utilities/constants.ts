@@ -12,7 +12,7 @@ const DEFAULT_SIGN_IN_VALUES: SignInValuesType = {
 };
 
 const EMAIL_VERIFICATION_COOLDOWN_SECONDS =
-  process.env.NODE_ENV === "production" ? 60 : 5;
+  process.env.NODE_ENV === "production" ? 60 : 10;
 
 export {
   EMAIL_VERIFICATION_COOLDOWN_SECONDS,
