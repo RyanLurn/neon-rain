@@ -78,4 +78,5 @@ function ResendButtonFallback() {
   );
 }
 
-export { ResendButtonFallback, ResendButton };
+export default ResendButton;
+export { ResendButtonFallback };

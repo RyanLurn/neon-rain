@@ -1,9 +1,13 @@
-import { Suspense } from "react";
+"use client";
 
-import {
-  ResendButtonFallback,
-  ResendButton,
-} from "@/features/auth/components/verification/resend-button";
+import dynamic from "next/dynamic";
+
+import { ResendButtonFallback } from "@/features/auth/components/verification/resend-button";
+
+const LazyResendButton = dynamic(
+  () => import("@/features/auth/components/verification/resend-button"),
+  { loading: () => <ResendButtonFallback />, ssr: false }
+);
 
 function ResendInstructions() {
   return (
@@ -16,9 +20,7 @@ function ResendInstructions() {
         <li>Check your spam/junk folder</li>
         <li>If you still cannot find it, click the button below.</li>
       </ol>
-      <Suspense fallback={<ResendButtonFallback />}>
-        <ResendButton />
-      </Suspense>
+      <LazyResendButton />
     </div>
   );
 }
