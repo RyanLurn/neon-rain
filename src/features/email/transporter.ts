@@ -16,7 +16,7 @@ async function getTransporter() {
         user: serverEnvironmentVariables.SMTP_USERNAME,
         pass: serverEnvironmentVariables.SMTP_PASSWORD,
       },
-      secure: serverEnvironmentVariables.SMTP_PORT === 465,
+      secure: serverEnvironmentVariables.SMTP_SECURITY === "TLS",
       port: serverEnvironmentVariables.SMTP_PORT,
       host: serverEnvironmentVariables.SMTP_HOST,
     });
