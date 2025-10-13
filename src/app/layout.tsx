@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { Geist_Mono, Geist } from "next/font/google";
 
 import "@/app/globals.css";
-import { ModeToggle } from "@/components/utilities/mode-toggle";
 import { AppProviders } from "@/components/providers";
 
 const geistSans = Geist({
@@ -32,7 +31,6 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <AppProviders>
-          <ModeToggle className="fixed top-3 right-3 z-50" />
           <div className="h-screen w-screen">{children}</div>
         </AppProviders>
       </body>
