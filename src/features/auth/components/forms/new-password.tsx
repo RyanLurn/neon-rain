@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 import {
@@ -18,6 +18,7 @@ import { FieldGroup, FieldSet } from "@/components/ui/field";
 import { authClient } from "@/features/auth/client";
 
 function NewPasswordForm({ token }: { token: string }) {
+  const router = useRouter();
   const newPasswordForm = useAuthForm({
     onSubmit: async ({ value }) => {
       await authClient.resetPassword(
@@ -30,7 +31,7 @@ function NewPasswordForm({ token }: { token: string }) {
             toast.success(
               "Your password has been updated successfully. Please use the new password to sign in."
             );
-            redirect("/sign-in");
+            router.push("/sign-in");
           },
           onError: (context) => {
             setServerError(context.error.message);
