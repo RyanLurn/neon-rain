@@ -21,7 +21,13 @@ const signInValidator = z.object({
   email: emailValidator,
 });
 
+const newPasswordPageSearchParametersValidator = z.union([
+  z.object({ error: z.string() }),
+  z.object({ token: z.string() }),
+]);
+
 export {
+  newPasswordPageSearchParametersValidator,
   passwordValidator,
   signInValidator,
   signUpValidator,

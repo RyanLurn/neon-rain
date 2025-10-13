@@ -10,7 +10,7 @@ function AppProviders({ children }: { children: React.ReactNode }) {
       enableSystem
     >
       {children}
-      <Toaster closeButton richColors />
+      <Toaster position="top-center" closeButton richColors />
     </ThemeProvider>
   );
 }

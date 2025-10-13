@@ -17,11 +17,11 @@ import {
   FieldSet,
   Field,
 } from "@/components/ui/field";
-import { AuthCredentialFieldGroup } from "@/features/auth/components/fields/credential";
+import { PasswordConfirmFieldGroup } from "@/features/auth/components/fields/password-confirm";
 import { DEFAULT_SIGN_UP_VALUES } from "@/features/auth/utilities/constants";
+import { emailValidator, nameValidator } from "@/features/auth/validators";
 import { useAuthForm } from "@/features/auth/hooks/use-auth-form";
 import { ErrorAlert } from "@/components/utilities/error-alert";
-import { nameValidator } from "@/features/auth/validators";
 import { authClient } from "@/features/auth/client";
 
 function SignUpForm() {
@@ -103,32 +103,27 @@ function SignUpForm() {
                 }}
                 name="name"
               />
-              <AuthCredentialFieldGroup
-                fields={{ password: "password", email: "email" }}
-                isDisabled={isDisabled}
-                form={signUpForm}
-              />
               <signUpForm.AppField
-                validators={{
-                  onChange: ({ fieldApi, value }) => {
-                    if (value !== fieldApi.form.getFieldValue("password")) {
-                      return {
-                        message: "Passwords do not match",
-                      };
-                    }
-                    return undefined;
-                  },
-                  onChangeListenTo: ["password"],
-                }}
                 children={(field) => (
                   <field.AuthTextField
-                    label="Confirm Password"
                     isDisabled={isDisabled}
-                    type="password"
+                    label="Email"
+                    type="email"
                     isRequired
                   />
                 )}
-                name="confirmPassword"
+                validators={{
+                  onChange: emailValidator,
+                }}
+                name="email"
+              />
+              <PasswordConfirmFieldGroup
+                fields={{
+                  confirmPassword: "confirmPassword",
+                  password: "password",
+                }}
+                isDisabled={isDisabled}
+                form={signUpForm}
               />
             </FieldGroup>
             <FieldGroup>
