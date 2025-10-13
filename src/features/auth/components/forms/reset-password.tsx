@@ -1,0 +1,105 @@
+"use client";
+
+import { FormEvent, useState } from "react";
+
+import {
+  CardDescription,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  Card,
+} from "@/components/ui/card";
+import { useAuthForm } from "@/features/auth/hooks/use-auth-form";
+import { ErrorAlert } from "@/components/utilities/error-alert";
+import { FieldGroup, FieldSet } from "@/components/ui/field";
+import { emailValidator } from "@/features/auth/validators";
+import { authClient } from "@/features/auth/client";
+
+function ResetPasswordForm() {
+  const resetPasswordForm = useAuthForm({
+    onSubmit: async ({ value }) => {
+      await authClient.requestPasswordReset(
+        {
+          redirectTo: "/new-password",
+          email: value.email,
+        },
+        {
+          onError: (context) => {
+            setServerError(context.error.message);
+          },
+        }
+      );
+    },
+    defaultValues: {
+      email: "",
+    },
+  });
+  const [serverError, setServerError] = useState<string | null>(null);
+  const [isDisabled, setIsDisabled] = useState(false);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setIsDisabled(true);
+    await resetPasswordForm.handleSubmit();
+    setIsDisabled(false);
+  }
+
+  function clearServerError() {
+    if (serverError) {
+      setServerError(null);
+    }
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Reset Password</CardTitle>
+        <CardDescription>
+          Enter your email below so we can send you a link to reset your
+          password.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        {serverError && (
+          <ErrorAlert
+            errorTitle="Unable to send password reset link"
+            errorMessage={serverError}
+            className="mb-6"
+          />
+        )}
+        <form
+          onSubmit={(event) => void handleSubmit(event)}
+          onFocus={clearServerError}
+        >
+          <FieldSet>
+            <FieldGroup>
+              <resetPasswordForm.AppField
+                children={(field) => (
+                  <field.AuthTextField
+                    isDisabled={isDisabled}
+                    label="Email"
+                    type="email"
+                    isRequired
+                  />
+                )}
+                validators={{
+                  onChange: emailValidator,
+                }}
+                name="email"
+              />
+              <resetPasswordForm.AppForm>
+                <resetPasswordForm.AuthSubmitButton
+                  loadingText="Sending..."
+                  isDisabled={isDisabled}
+                  text="Confirm"
+                />
+              </resetPasswordForm.AppForm>
+            </FieldGroup>
+          </FieldSet>
+        </form>
+      </CardContent>
+    </Card>
+  );
+}
+
+export { ResetPasswordForm };
