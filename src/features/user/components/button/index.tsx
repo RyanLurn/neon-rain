@@ -1,6 +1,6 @@
 "use client";
 
-import { Settings, LogOut, User } from "lucide-react";
+import { Settings, User } from "lucide-react";
 
 import {
   DropdownMenuSeparator,
@@ -10,6 +10,7 @@ import {
   DropdownMenuItem,
   DropdownMenu,
 } from "@/components/ui/dropdown-menu";
+import { SignOutOption } from "@/features/user/components/button/sign-out";
 import { UserAvatar } from "@/features/user/components/avatar";
 import { authClient } from "@/features/auth/client";
 
@@ -32,10 +33,7 @@ function UserButton({ className }: { className?: string }) {
           <Settings />
           Manage account
         </DropdownMenuItem>
-        <DropdownMenuItem>
-          <LogOut />
-          Sign out
-        </DropdownMenuItem>
+        <SignOutOption />
       </DropdownMenuContent>
     </DropdownMenu>
   );
