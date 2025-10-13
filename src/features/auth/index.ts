@@ -8,6 +8,21 @@ import { EmailType } from "@/features/email/types";
 import { database } from "@/database/connection";
 
 const auth = betterAuth({
+  emailAndPassword: {
+    sendResetPassword: async ({ user, url }) => {
+      const resetPasswordEmail: EmailType = {
+        html: `<p>Please click this link to reset your password: <a href="${url}" target="_blank">${url}</a></p>`,
+        text: `Please click this link to reset your password: ${url}`,
+        subject: "Reset your password",
+        from: "support@neonrain.com",
+        to: user.email,
+      };
+      await sendEmail(resetPasswordEmail);
+    },
+    revokeSessionsOnPasswordReset: true,
+    requireEmailVerification: true,
+    enabled: true,
+  },
   emailVerification: {
     sendVerificationEmail: async ({ user, url }) => {
       const verificationEmail: EmailType = {
@@ -21,20 +36,6 @@ const auth = betterAuth({
     },
     autoSignInAfterVerification: true,
     sendOnSignUp: true,
-  },
-  emailAndPassword: {
-    sendResetPassword: async ({ user, url }) => {
-      const resetPasswordEmail: EmailType = {
-        html: `<p>Please click this link to reset your password: <a href="${url}" target="_blank">${url}</a></p>`,
-        text: `Please click this link to reset your password: ${url}`,
-        subject: "Reset your password",
-        from: "support@neonrain.com",
-        to: user.email,
-      };
-      await sendEmail(resetPasswordEmail);
-    },
-    requireEmailVerification: true,
-    enabled: true,
   },
   database: drizzleAdapter(database, {
     provider: "pg",
