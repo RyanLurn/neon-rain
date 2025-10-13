@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { redirect } from "next/navigation";
 
 import {
   CardDescription,
@@ -10,6 +9,7 @@ import {
   CardTitle,
   Card,
 } from "@/components/ui/card";
+import { SuccessAlert } from "@/components/utilities/success-alert";
 import { useAuthForm } from "@/features/auth/hooks/use-auth-form";
 import { ErrorAlert } from "@/components/utilities/error-alert";
 import { FieldGroup, FieldSet } from "@/components/ui/field";
@@ -25,11 +25,14 @@ function ResetPasswordForm() {
           email: value.email,
         },
         {
+          onSuccess: () => {
+            setServerSuccess(
+              "If the submitted email exists in our system, check your inbox for the password reset link"
+            );
+            resetPasswordForm.reset();
+          },
           onError: (context) => {
             setServerError(context.error.message);
-          },
-          onSuccess: () => {
-            redirect("/reset-password/next-step");
           },
         }
       );
@@ -39,6 +42,7 @@ function ResetPasswordForm() {
     },
   });
   const [serverError, setServerError] = useState<string | null>(null);
+  const [serverSuccess, setServerSuccess] = useState<string | null>(null);
   const [isDisabled, setIsDisabled] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -68,6 +72,13 @@ function ResetPasswordForm() {
           <ErrorAlert
             errorTitle="Unable to send password reset link"
             errorMessage={serverError}
+            className="mb-6"
+          />
+        )}
+        {serverSuccess && (
+          <SuccessAlert
+            successTitle="Your request has been processed"
+            successMessage={serverSuccess}
             className="mb-6"
           />
         )}
