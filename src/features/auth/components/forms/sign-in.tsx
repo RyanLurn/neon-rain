@@ -89,6 +89,14 @@ function SignInForm() {
                 isDisabled={isDisabled}
                 form={signInForm}
               />
+              <Field>
+                <Link
+                  className="text-sm underline-offset-4 hover:underline"
+                  href="/reset-password"
+                >
+                  Forgot your password? Click here to reset.
+                </Link>
+              </Field>
             </FieldGroup>
             <FieldGroup>
               <signInForm.AppForm>
