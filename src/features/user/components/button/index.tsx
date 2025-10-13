@@ -12,18 +12,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { UserAvatar } from "@/features/user/components/avatar";
 import { authClient } from "@/features/auth/client";
-import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utilities";
 
 function UserButton({ className }: { className?: string }) {
   const { isPending, error, data } = authClient.useSession();
-
-  if (isPending)
-    return (
-      <UserAvatar className={className}>
-        <Spinner />
-      </UserAvatar>
-    );
 
   if (error)
     return (
@@ -32,7 +24,7 @@ function UserButton({ className }: { className?: string }) {
       </UserAvatar>
     );
 
-  if (data === null) return null;
+  if (isPending || data === null) return null;
 
   return (
     <DropdownMenu>
