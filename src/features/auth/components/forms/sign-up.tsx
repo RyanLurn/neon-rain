@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 import {
@@ -25,6 +25,7 @@ import { ErrorAlert } from "@/components/utilities/error-alert";
 import { authClient } from "@/features/auth/client";
 
 function SignUpForm() {
+  const router = useRouter();
   const signUpForm = useAuthForm({
     onSubmit: async ({ value }) => {
       await authClient.signUp.email(
@@ -34,7 +35,7 @@ function SignUpForm() {
         },
         {
           onSuccess: () => {
-            redirect(
+            router.push(
               `/sign-up/verify-email?email=${encodeURIComponent(value.email)}`
             );
           },
@@ -50,8 +51,6 @@ function SignUpForm() {
     },
   });
   const [serverError, setServerError] = useState<string | null>(null);
-  // We manage the disabled state with React instead of TanStack Form's isSubmitting
-  // Because we need to wait for Next.js redirect(), not just the form submission
   const [isDisabled, setIsDisabled] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
