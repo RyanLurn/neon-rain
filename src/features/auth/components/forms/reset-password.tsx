@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { redirect } from "next/navigation";
 
 import {
   CardDescription,
@@ -26,6 +27,9 @@ function ResetPasswordForm() {
         {
           onError: (context) => {
             setServerError(context.error.message);
+          },
+          onSuccess: () => {
+            redirect("/reset-password/next-step");
           },
         }
       );
