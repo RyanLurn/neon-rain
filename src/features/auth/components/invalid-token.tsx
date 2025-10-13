@@ -26,9 +26,9 @@ function InvalidToken() {
       </EmptyHeader>
       <EmptyContent className="max-w-md">
         <div className="flex flex-col text-left">
-          <h1 className="scroll-m-20 font-semibold tracking-tight">
+          <h2 className="scroll-m-20 font-semibold tracking-tight">
             This could mean a few things:
-          </h1>
+          </h2>
           <ul className="my-2 ml-6 list-disc space-y-2">
             <li>You might have made a typo when entering the link.</li>
             <li>
@@ -36,9 +36,9 @@ function InvalidToken() {
               expiration time for security reasons.
             </li>
           </ul>
-          <h1 className="scroll-m-20 font-semibold tracking-tight">
+          <h2 className="scroll-m-20 font-semibold tracking-tight">
             Here's what you can do:
-          </h1>
+          </h2>
           <ul className="my-2 ml-6 list-disc space-y-2">
             <li>
               Check your email to see when it was sent. If it's more than an
