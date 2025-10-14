@@ -3,9 +3,9 @@ import * as z from "zod";
 
 const serverEnvironmentVariables = createEnv({
   server: {
+    REQUIRE_EMAIL_VERIFICATION: z.coerce.boolean(),
     DATABASE_POOLED_CONNECTION_STRING: z.url(),
     DATABASE_DIRECT_CONNECTION_STRING: z.url(),
-    REQUIRE_EMAIL_VERIFICATION: z.boolean(),
     BETTER_AUTH_SECRET: z.string().min(1),
     SMTP_SECURITY: z.string().min(1),
     SMTP_USERNAME: z.string().min(1),

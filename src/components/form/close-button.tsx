@@ -17,6 +17,7 @@ function CloseFormButton({
         disabled={isDisabled}
         variant="secondary"
         onClick={onClose}
+        type="button"
       >
         {text}
       </Button>
