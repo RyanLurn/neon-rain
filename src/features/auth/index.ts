@@ -19,8 +19,9 @@ const auth = betterAuth({
       };
       await sendEmail(resetPasswordEmail);
     },
+    requireEmailVerification:
+      serverEnvironmentVariables.REQUIRE_EMAIL_VERIFICATION,
     revokeSessionsOnPasswordReset: true,
-    requireEmailVerification: true,
     enabled: true,
   },
   emailVerification: {
