@@ -8,6 +8,21 @@ import { EmailType } from "@/features/email/types";
 import { database } from "@/database/connection";
 
 const auth = betterAuth({
+  user: {
+    changeEmail: {
+      sendChangeEmailVerification: async ({ user, url }) => {
+        const changeEmailApprovalEmail: EmailType = {
+          html: `<p>There has been an attempt to change your email address for Neon Rain.</p><p>If this was you, please click this link to approve the change: <a href="${url}" target="_blank">${url}</a></p><p>If not, please ignore this email.</p>`,
+          text: `There has been an attempt to change your email address for Neon Rain. If this was you, please click this link to approve the change: ${url}. If not, please ignore this email.`,
+          subject: "Approve email change",
+          from: "support@neonrain.com",
+          to: user.email,
+        };
+        await sendEmail(changeEmailApprovalEmail);
+      },
+      enabled: true,
+    },
+  },
   emailAndPassword: {
     sendResetPassword: async ({ user, url }) => {
       const resetPasswordEmail: EmailType = {
@@ -19,8 +34,9 @@ const auth = betterAuth({
       };
       await sendEmail(resetPasswordEmail);
     },
+    requireEmailVerification:
+      serverEnvironmentVariables.REQUIRE_EMAIL_VERIFICATION,
     revokeSessionsOnPasswordReset: true,
-    requireEmailVerification: true,
     enabled: true,
   },
   emailVerification: {

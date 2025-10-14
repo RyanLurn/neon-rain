@@ -3,6 +3,9 @@ import * as z from "zod";
 
 const serverEnvironmentVariables = createEnv({
   server: {
+    REQUIRE_EMAIL_VERIFICATION: z
+      .enum(["true", "false"])
+      .pipe(z.transform((value) => value === "true")),
     DATABASE_POOLED_CONNECTION_STRING: z.url(),
     DATABASE_DIRECT_CONNECTION_STRING: z.url(),
     BETTER_AUTH_SECRET: z.string().min(1),

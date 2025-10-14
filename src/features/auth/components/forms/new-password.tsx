@@ -12,14 +12,14 @@ import {
   Card,
 } from "@/components/ui/card";
 import { PasswordConfirmFieldGroup } from "@/features/auth/components/fields/password-confirm";
-import { useAuthForm } from "@/features/auth/hooks/use-auth-form";
 import { ErrorAlert } from "@/components/utilities/error-alert";
 import { FieldGroup, FieldSet } from "@/components/ui/field";
 import { authClient } from "@/features/auth/client";
+import { useAppForm } from "@/hooks/use-app-form";
 
 function NewPasswordForm({ token }: { token: string }) {
   const router = useRouter();
-  const newPasswordForm = useAuthForm({
+  const newPasswordForm = useAppForm({
     onSubmit: async ({ value }) => {
       await authClient.resetPassword(
         {
@@ -87,11 +87,13 @@ function NewPasswordForm({ token }: { token: string }) {
                   confirmPassword: "confirmPassword",
                   password: "password",
                 }}
+                confirmPasswordLabel="Confirm New Password"
+                passwordLabel="New Password"
                 isDisabled={isDisabled}
                 form={newPasswordForm}
               />
               <newPasswordForm.AppForm>
-                <newPasswordForm.AuthSubmitButton
+                <newPasswordForm.FormSubmitButton
                   loadingText="Updating..."
                   isDisabled={isDisabled}
                   text="Update password"

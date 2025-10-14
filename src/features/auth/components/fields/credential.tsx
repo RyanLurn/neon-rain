@@ -1,14 +1,14 @@
 import { passwordValidator, emailValidator } from "@/features/auth/validators";
 import { DEFAULT_SIGN_IN_VALUES } from "@/features/auth/utilities/constants";
-import { withAuthFieldGroup } from "@/features/auth/hooks/use-auth-form";
+import { withFieldGroup } from "@/hooks/use-app-form";
 
-const AuthCredentialFieldGroup = withAuthFieldGroup({
+const AuthCredentialFieldGroup = withFieldGroup({
   render: function Render({ isDisabled, group }) {
     return (
       <>
         <group.AppField
           children={(field) => (
-            <field.AuthTextField
+            <field.FormTextField
               isDisabled={isDisabled}
               label="Email"
               type="email"
@@ -22,7 +22,7 @@ const AuthCredentialFieldGroup = withAuthFieldGroup({
         />
         <group.AppField
           children={(field) => (
-            <field.AuthTextField
+            <field.FormTextField
               isDisabled={isDisabled}
               label="Password"
               type="password"

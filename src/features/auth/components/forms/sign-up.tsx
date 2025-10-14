@@ -20,13 +20,13 @@ import {
 import { PasswordConfirmFieldGroup } from "@/features/auth/components/fields/password-confirm";
 import { DEFAULT_SIGN_UP_VALUES } from "@/features/auth/utilities/constants";
 import { emailValidator, nameValidator } from "@/features/auth/validators";
-import { useAuthForm } from "@/features/auth/hooks/use-auth-form";
 import { ErrorAlert } from "@/components/utilities/error-alert";
 import { authClient } from "@/features/auth/client";
+import { useAppForm } from "@/hooks/use-app-form";
 
 function SignUpForm() {
   const router = useRouter();
-  const signUpForm = useAuthForm({
+  const signUpForm = useAppForm({
     onSubmit: async ({ value }) => {
       await authClient.signUp.email(
         {
@@ -90,7 +90,7 @@ function SignUpForm() {
             <FieldGroup>
               <signUpForm.AppField
                 children={(field) => (
-                  <field.AuthTextField
+                  <field.FormTextField
                     isDisabled={isDisabled}
                     label="Full Name"
                     type="text"
@@ -104,7 +104,7 @@ function SignUpForm() {
               />
               <signUpForm.AppField
                 children={(field) => (
-                  <field.AuthTextField
+                  <field.FormTextField
                     isDisabled={isDisabled}
                     label="Email"
                     type="email"
@@ -121,13 +121,15 @@ function SignUpForm() {
                   confirmPassword: "confirmPassword",
                   password: "password",
                 }}
+                confirmPasswordLabel="Confirm Password"
+                passwordLabel="Password"
                 isDisabled={isDisabled}
                 form={signUpForm}
               />
             </FieldGroup>
             <FieldGroup>
               <signUpForm.AppForm>
-                <signUpForm.AuthSubmitButton
+                <signUpForm.FormSubmitButton
                   loadingText="Signing up..."
                   isDisabled={isDisabled}
                   text="Create Account"

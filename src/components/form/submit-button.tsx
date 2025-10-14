@@ -1,9 +1,9 @@
-import { useAuthFormContext } from "@/features/auth/hooks/auth-form-context";
+import { useFormContext } from "@/hooks/app-form-context";
 import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 
-function AuthSubmitButton({
+function FormSubmitButton({
   loadingText,
   isDisabled,
   text,
@@ -12,10 +12,10 @@ function AuthSubmitButton({
   loadingText: string;
   text: string;
 }) {
-  const authForm = useAuthFormContext();
+  const form = useFormContext();
 
   return (
-    <authForm.Subscribe<{
+    <form.Subscribe<{
       canSubmit: boolean;
     }>
       children={({ canSubmit }) => (
@@ -43,4 +43,4 @@ function AuthSubmitButton({
   );
 }
 
-export { AuthSubmitButton };
+export { FormSubmitButton };

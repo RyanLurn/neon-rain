@@ -1,15 +1,20 @@
-import { withAuthFieldGroup } from "@/features/auth/hooks/use-auth-form";
 import { passwordValidator } from "@/features/auth/validators";
+import { withFieldGroup } from "@/hooks/use-app-form";
 
-const PasswordConfirmFieldGroup = withAuthFieldGroup({
-  render: function Render({ isDisabled, group }) {
+const PasswordConfirmFieldGroup = withFieldGroup({
+  render: function Render({
+    confirmPasswordLabel,
+    passwordLabel,
+    isDisabled,
+    group,
+  }) {
     return (
       <>
         <group.AppField
           children={(field) => (
-            <field.AuthTextField
+            <field.FormTextField
               isDisabled={isDisabled}
-              label="Password"
+              label={passwordLabel}
               type="password"
               isRequired
             />
@@ -32,8 +37,8 @@ const PasswordConfirmFieldGroup = withAuthFieldGroup({
             onChangeListenTo: ["password"],
           }}
           children={(field) => (
-            <field.AuthTextField
-              label="Confirm Password"
+            <field.FormTextField
+              label={confirmPasswordLabel}
               isDisabled={isDisabled}
               type="password"
               isRequired
@@ -44,12 +49,14 @@ const PasswordConfirmFieldGroup = withAuthFieldGroup({
       </>
     );
   },
+  props: {
+    confirmPasswordLabel: "Confirm Password",
+    passwordLabel: "Password",
+    isDisabled: false,
+  },
   defaultValues: {
     confirmPassword: "",
     password: "",
-  },
-  props: {
-    isDisabled: false,
   },
 });
 
