@@ -10,14 +10,14 @@ import {
   Card,
 } from "@/components/ui/card";
 import { SuccessAlert } from "@/components/utilities/success-alert";
-import { useAuthForm } from "@/features/auth/hooks/use-auth-form";
 import { ErrorAlert } from "@/components/utilities/error-alert";
 import { FieldGroup, FieldSet } from "@/components/ui/field";
 import { emailValidator } from "@/features/auth/validators";
 import { authClient } from "@/features/auth/client";
+import { useAppForm } from "@/hooks/use-app-form";
 
 function ResetPasswordForm() {
-  const resetPasswordForm = useAuthForm({
+  const resetPasswordForm = useAppForm({
     onSubmit: async ({ value }) => {
       await authClient.requestPasswordReset(
         {
@@ -90,7 +90,7 @@ function ResetPasswordForm() {
             <FieldGroup>
               <resetPasswordForm.AppField
                 children={(field) => (
-                  <field.AuthTextField
+                  <field.FormTextField
                     isDisabled={isDisabled}
                     label="Email"
                     type="email"
@@ -103,7 +103,7 @@ function ResetPasswordForm() {
                 name="email"
               />
               <resetPasswordForm.AppForm>
-                <resetPasswordForm.AuthSubmitButton
+                <resetPasswordForm.FormSubmitButton
                   loadingText="Sending..."
                   isDisabled={isDisabled}
                   text="Confirm"
