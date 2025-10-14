@@ -1,3 +1,4 @@
+import { BadgeAlert, BadgeCheck } from "lucide-react";
 import { useState } from "react";
 
 import { ChangeEmailForm } from "@/features/user/components/forms/change-email";
@@ -6,6 +7,7 @@ import { Separator } from "@/components/ui/separator";
 import { authClient } from "@/features/auth/client";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utilities";
 
 function AcccountProfileTab({ className }: { className?: string }) {
@@ -77,9 +79,26 @@ function AcccountProfileTab({ className }: { className?: string }) {
         ) : (
           <div className="flex flex-1 items-center justify-between">
             {data && !isPending ? (
-              <p>{data.user.email}</p>
+              <div className="flex flex-col gap-y-1">
+                <p>{data.user.email}</p>
+                <Badge
+                  variant={data.user.emailVerified ? "verified" : "unverified"}
+                >
+                  {data.user.emailVerified ? (
+                    <>
+                      <BadgeCheck />
+                      Verified
+                    </>
+                  ) : (
+                    <>
+                      <BadgeAlert />
+                      Unverified
+                    </>
+                  )}
+                </Badge>
+              </div>
             ) : (
-              <Skeleton className="h-5 w-45" />
+              <Skeleton className="h-5 w-60" />
             )}
             <Button
               onClick={() => setIsChangingEmail(true)}
