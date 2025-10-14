@@ -1,17 +1,14 @@
-import {
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { UserProfileSidebar } from "@/features/user/components/profile/sidebar";
+import { DialogContent } from "@/components/ui/dialog";
 import { UserType } from "@/features/user/types";
 
 function UserProfile({ user }: { user: UserType }) {
   return (
-    <DialogContent>
-      <DialogHeader className="sr-only">
-        <DialogTitle>Manage your account</DialogTitle>
-      </DialogHeader>
-      Hello, {user.name}
+    <DialogContent className="flex h-5/6 w-4xl bg-sidebar p-0 sm:max-w-4xl">
+      <UserProfileSidebar />
+      <div className="flex-1 rounded-lg bg-background p-4">
+        Hello, {user.name}
+      </div>
     </DialogContent>
   );
 }
