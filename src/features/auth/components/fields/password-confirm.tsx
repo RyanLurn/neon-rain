@@ -2,14 +2,19 @@ import { passwordValidator } from "@/features/auth/validators";
 import { withFieldGroup } from "@/hooks/use-app-form";
 
 const PasswordConfirmFieldGroup = withFieldGroup({
-  render: function Render({ isDisabled, group }) {
+  render: function Render({
+    confirmPasswordLabel,
+    passwordLabel,
+    isDisabled,
+    group,
+  }) {
     return (
       <>
         <group.AppField
           children={(field) => (
             <field.FormTextField
               isDisabled={isDisabled}
-              label="Password"
+              label={passwordLabel}
               type="password"
               isRequired
             />
@@ -33,7 +38,7 @@ const PasswordConfirmFieldGroup = withFieldGroup({
           }}
           children={(field) => (
             <field.FormTextField
-              label="Confirm Password"
+              label={confirmPasswordLabel}
               isDisabled={isDisabled}
               type="password"
               isRequired
@@ -44,12 +49,14 @@ const PasswordConfirmFieldGroup = withFieldGroup({
       </>
     );
   },
+  props: {
+    confirmPasswordLabel: "Confirm Password",
+    passwordLabel: "Password",
+    isDisabled: false,
+  },
   defaultValues: {
     confirmPassword: "",
     password: "",
-  },
-  props: {
-    isDisabled: false,
   },
 });
 

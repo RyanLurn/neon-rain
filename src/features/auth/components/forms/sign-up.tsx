@@ -121,6 +121,8 @@ function SignUpForm() {
                   confirmPassword: "confirmPassword",
                   password: "password",
                 }}
+                confirmPasswordLabel="Confirm Password"
+                passwordLabel="Password"
                 isDisabled={isDisabled}
                 form={signUpForm}
               />

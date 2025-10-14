@@ -87,6 +87,8 @@ function NewPasswordForm({ token }: { token: string }) {
                   confirmPassword: "confirmPassword",
                   password: "password",
                 }}
+                confirmPasswordLabel="Confirm New Password"
+                passwordLabel="New Password"
                 isDisabled={isDisabled}
                 form={newPasswordForm}
               />
