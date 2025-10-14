@@ -1,5 +1,4 @@
 import { FormEvent, useState } from "react";
-import { toast } from "sonner";
 
 import { CardContent, CardHeader, CardTitle, Card } from "@/components/ui/card";
 import { SuccessAlert } from "@/components/utilities/success-alert";
@@ -33,8 +32,9 @@ function ChangeEmailForm({
                 "We have sent you a link to the email address you used to sign in. Please click the link to approve this change."
               );
             } else {
-              toast.success("Your email has been updated. Please verify it.");
-              onClose();
+              setServerSuccess(
+                "Your email has been updated. Please verify it."
+              );
             }
           },
           onError: (context) => {
