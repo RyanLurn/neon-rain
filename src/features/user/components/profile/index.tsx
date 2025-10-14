@@ -4,7 +4,7 @@ import { UserType } from "@/features/user/types";
 
 function UserProfile({ user }: { user: UserType }) {
   return (
-    <DialogContent className="flex h-5/6 w-4xl bg-sidebar p-0 sm:max-w-4xl">
+    <DialogContent className="flex h-5/6 w-4xl gap-0 bg-sidebar p-0 sm:max-w-4xl">
       <UserProfileSidebar />
       <div className="flex-1 rounded-lg bg-background p-4">
         Hello, {user.name}
