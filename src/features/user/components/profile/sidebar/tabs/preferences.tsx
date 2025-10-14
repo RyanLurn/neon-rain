@@ -10,7 +10,7 @@ function AccountPreferencesTab({ className }: { className?: string }) {
       <Separator className="my-2" />
       <div className="flex w-full items-center justify-between">
         <h3 className="text-md w-1/3 text-left font-semibold">Appearance</h3>
-        <ModeToggle />
+        <ModeToggle className="min-w-[8rem] justify-start" />
       </div>
     </div>
   );
