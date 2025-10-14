@@ -4,6 +4,7 @@ import { AccountTabType, UserType } from "@/features/user/types";
 import { useState } from "react";
 import { AcccountProfileTab } from "@/features/user/components/profile/sidebar/tabs/profile";
 import { AccountSecurityTab } from "@/features/user/components/profile/sidebar/tabs/security";
+import { AccountPreferencesTab } from "@/features/user/components/profile/sidebar/tabs/preferences";
 
 const tabClassName =
   "flex-1 rounded-lg bg-background p-5 flex flex-col gap-y-2";
@@ -23,6 +24,9 @@ function UserProfile({ user }: { user: UserType }) {
       )}
       {activeTab === "Security" && (
         <AccountSecurityTab className={tabClassName} />
+      )}
+      {activeTab === "Preferences" && (
+        <AccountPreferencesTab className={tabClassName} />
       )}
     </DialogContent>
   );
