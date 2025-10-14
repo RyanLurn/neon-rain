@@ -19,13 +19,13 @@ import {
 } from "@/components/ui/field";
 import { AuthCredentialFieldGroup } from "@/features/auth/components/fields/credential";
 import { DEFAULT_SIGN_IN_VALUES } from "@/features/auth/utilities/constants";
-import { useAuthForm } from "@/features/auth/hooks/use-auth-form";
 import { ErrorAlert } from "@/components/utilities/error-alert";
 import { authClient } from "@/features/auth/client";
+import { useAppForm } from "@/hooks/use-app-form";
 
 function SignInForm() {
   const router = useRouter();
-  const signInForm = useAuthForm({
+  const signInForm = useAppForm({
     onSubmit: async ({ value }) => {
       await authClient.signIn.email(
         {
@@ -99,7 +99,7 @@ function SignInForm() {
             </FieldGroup>
             <FieldGroup>
               <signInForm.AppForm>
-                <signInForm.AuthSubmitButton
+                <signInForm.FormSubmitButton
                   loadingText="Signing in..."
                   isDisabled={isDisabled}
                   text="Sign in"
