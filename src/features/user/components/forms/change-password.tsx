@@ -29,13 +29,14 @@ function ChangePasswordForm({
     onSubmit: async ({ value }) => {
       await authClient.changePassword(
         {
+          revokeOtherSessions: value.revokeOtherSessions,
           currentPassword: value.currentPassword,
           newPassword: value.password,
-          revokeOtherSessions: true,
         },
         {
           onSuccess: () => {
             toast.success("Your password has been updated successfully.");
+            onClose();
           },
           onError: (context) => {
             setServerError(context.error.message);
@@ -44,6 +45,7 @@ function ChangePasswordForm({
       );
     },
     defaultValues: {
+      revokeOtherSessions: false,
       confirmPassword: "",
       currentPassword: "",
       password: "",
@@ -110,6 +112,16 @@ function ChangePasswordForm({
                 passwordLabel="New Password"
                 form={changePasswordForm}
                 isDisabled={isDisabled}
+              />
+              <changePasswordForm.AppField
+                children={(field) => (
+                  <field.FormCheckboxField
+                    label="Sign out of other devices"
+                    isCheckedRequired={false}
+                    isDisabled={isDisabled}
+                  />
+                )}
+                name="revokeOtherSessions"
               />
             </FieldGroup>
             <FieldGroup className="flex flex-row justify-end">
