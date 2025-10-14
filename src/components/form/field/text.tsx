@@ -4,7 +4,7 @@ import { FieldError, FieldLabel, Field } from "@/components/ui/field";
 import { useFieldContext } from "@/hooks/app-form-context";
 import { Input } from "@/components/ui/input";
 
-function TextField({
+function FormTextField({
   isRequired,
   isDisabled,
   label,
@@ -38,4 +38,4 @@ function TextField({
   );
 }
 
-export { TextField };
+export { FormTextField };
