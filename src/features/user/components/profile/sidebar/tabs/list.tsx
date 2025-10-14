@@ -4,7 +4,13 @@ import { cn } from "@/lib/utilities";
 
 const tabs: AccountTabType[] = ["Profile", "Security", "Preferences"];
 
-function AccountTabsList({ activeTab }: { activeTab: AccountTabType }) {
+function AccountTabsList({
+  activeTab,
+  switchTab,
+}: {
+  switchTab: (tab: AccountTabType) => void;
+  activeTab: AccountTabType;
+}) {
   return (
     <div className="flex w-full flex-col gap-2">
       {tabs.map((tab) => (
@@ -14,6 +20,7 @@ function AccountTabsList({ activeTab }: { activeTab: AccountTabType }) {
             activeTab === tab &&
               "bg-accent text-accent-foreground dark:bg-accent/50"
           )}
+          onClick={() => switchTab(tab)}
           variant="ghost"
           key={tab}
         >
