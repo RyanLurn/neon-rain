@@ -10,9 +10,11 @@ import { authClient } from "@/features/auth/client";
 import { useAppForm } from "@/hooks/use-app-form";
 
 function ChangeNameForm({
+  refetchUserData,
   className,
   onClose,
 }: {
+  refetchUserData: () => void;
   onClose: () => void;
   className?: string;
 }) {
@@ -25,6 +27,7 @@ function ChangeNameForm({
         {
           onSuccess: () => {
             toast.success("Your name has been updated successfully");
+            refetchUserData();
             onClose();
           },
           onError: (context) => {

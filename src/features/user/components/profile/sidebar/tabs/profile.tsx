@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utilities";
 
 function AcccountProfileTab({ className }: { className?: string }) {
-  const { data } = authClient.useSession();
+  const { isPending, refetch, data } = authClient.useSession();
   const [isChangingName, setIsChangingName] = useState(false);
   const [isChangingEmail, setIsChangingEmail] = useState(false);
 
@@ -35,13 +35,21 @@ function AcccountProfileTab({ className }: { className?: string }) {
       >
         <h3 className="text-md w-1/3 text-left font-semibold">Name</h3>
         {isChangingName ? (
-          <ChangeNameForm onClose={closeChangeNameForm} className="w-1/2" />
+          <ChangeNameForm
+            onClose={closeChangeNameForm}
+            refetchUserData={refetch}
+            className="w-1/2"
+          />
         ) : (
           <div className="flex flex-1 items-center justify-between">
-            {data ? <p>{data.user.name}</p> : <Skeleton className="h-4 w-20" />}
+            {data && !isPending ? (
+              <p>{data.user.name}</p>
+            ) : (
+              <Skeleton className="h-5 w-25" />
+            )}
             <Button
               onClick={() => setIsChangingName(true)}
-              disabled={data === null}
+              disabled={data === null || isPending}
               variant="ghost"
             >
               Change name
@@ -67,14 +75,14 @@ function AcccountProfileTab({ className }: { className?: string }) {
           )
         ) : (
           <div className="flex flex-1 items-center justify-between">
-            {data ? (
+            {data && !isPending ? (
               <p>{data.user.email}</p>
             ) : (
-              <Skeleton className="h-4 w-20" />
+              <Skeleton className="h-5 w-45" />
             )}
             <Button
               onClick={() => setIsChangingEmail(true)}
-              disabled={data === null}
+              disabled={data === null || isPending}
               variant="ghost"
             >
               Change email
