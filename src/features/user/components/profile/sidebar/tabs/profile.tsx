@@ -70,6 +70,7 @@ function AcccountProfileTab({ className }: { className?: string }) {
             <ChangeEmailForm
               emailVerified={data.user.emailVerified}
               onClose={closeChangeEmailForm}
+              refetchUserData={refetch}
               className="w-1/2"
             />
           )

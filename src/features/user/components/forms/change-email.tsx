@@ -10,10 +10,12 @@ import { authClient } from "@/features/auth/client";
 import { useAppForm } from "@/hooks/use-app-form";
 
 function ChangeEmailForm({
+  refetchUserData,
   emailVerified,
   className,
   onClose,
 }: {
+  refetchUserData: () => void;
   emailVerified: boolean;
   onClose: () => void;
   className?: string;
@@ -35,6 +37,7 @@ function ChangeEmailForm({
               setServerSuccess(
                 "Your email has been updated. Please verify it."
               );
+              refetchUserData();
             }
           },
           onError: (context) => {
