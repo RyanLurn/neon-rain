@@ -3,14 +3,8 @@
 import { FormEvent, useState } from "react";
 import { toast } from "sonner";
 
-import {
-  CardDescription,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  Card,
-} from "@/components/ui/card";
 import { PasswordConfirmFieldGroup } from "@/features/auth/components/fields/password-confirm";
+import { CardContent, CardHeader, CardTitle, Card } from "@/components/ui/card";
 import { CloseFormButton } from "@/components/form/close-button";
 import { ErrorAlert } from "@/components/utilities/error-alert";
 import { passwordValidator } from "@/features/auth/validators";
@@ -71,9 +65,6 @@ function ChangePasswordForm({
     <Card className={className}>
       <CardHeader>
         <CardTitle>New Password</CardTitle>
-        <CardDescription>
-          Specify and confirm your new password.
-        </CardDescription>
       </CardHeader>
       <CardContent>
         {serverError && (

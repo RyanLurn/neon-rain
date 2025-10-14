@@ -13,8 +13,8 @@ function SignOutOption() {
 
   async function handleSignOut(event: Event) {
     event.preventDefault();
+    setIsSigningOut(true);
     try {
-      setIsSigningOut(true);
       await authClient.signOut();
       router.push("/sign-in");
     } catch {

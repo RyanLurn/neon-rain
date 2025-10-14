@@ -10,7 +10,7 @@ function UserAvatar({
   children,
   src,
 }: {
-  src?: undefined | string | Blob;
+  src?: undefined | string;
   children: ReactNode;
   className?: string;
 }) {

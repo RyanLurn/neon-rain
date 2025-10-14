@@ -61,9 +61,12 @@ function ChangeEmailForm({
     setIsDisabled(false);
   }
 
-  function clearServerError(event: FormEvent<HTMLFormElement>) {
-    if (serverError && event.target instanceof HTMLInputElement) {
+  function clearServerMessage() {
+    if (serverError) {
       setServerError(null);
+    }
+    if (serverSuccess) {
+      setServerSuccess(null);
     }
   }
 
@@ -93,7 +96,7 @@ function ChangeEmailForm({
         )}
         <form
           onSubmit={(event) => void handleSubmit(event)}
-          onFocus={(event) => clearServerError(event)}
+          onFocus={clearServerMessage}
         >
           <FieldSet>
             <FieldGroup>

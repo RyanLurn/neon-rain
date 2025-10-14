@@ -52,9 +52,12 @@ function ResetPasswordForm() {
     setIsDisabled(false);
   }
 
-  function clearServerError() {
+  function clearServerMessage() {
     if (serverError) {
       setServerError(null);
+    }
+    if (serverSuccess) {
+      setServerSuccess(null);
     }
   }
 
@@ -84,7 +87,7 @@ function ResetPasswordForm() {
         )}
         <form
           onSubmit={(event) => void handleSubmit(event)}
-          onFocus={clearServerError}
+          onFocus={clearServerMessage}
         >
           <FieldSet>
             <FieldGroup>
