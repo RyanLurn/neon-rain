@@ -4,13 +4,13 @@ import { AccountPreferencesTab } from "@/features/user/components/profile/sideba
 import { AccountSecurityTab } from "@/features/user/components/profile/sidebar/tabs/security";
 import { AcccountProfileTab } from "@/features/user/components/profile/sidebar/tabs/profile";
 import { UserProfileSidebar } from "@/features/user/components/profile/sidebar";
-import { AccountTabType, UserType } from "@/features/user/types";
+import { AccountTabType } from "@/features/user/types";
 import { DialogContent } from "@/components/ui/dialog";
 
 const tabClassName =
   "flex-1 rounded-lg bg-background p-5 flex flex-col gap-y-2";
 
-function UserProfile({ user }: { user: UserType }) {
+function UserProfile() {
   const [activeTab, setActiveTab] = useState<AccountTabType>("Profile");
 
   function switchTab(tab: AccountTabType) {
@@ -21,7 +21,7 @@ function UserProfile({ user }: { user: UserType }) {
     <DialogContent className="flex h-5/6 w-4xl gap-0 bg-sidebar p-0 sm:max-w-4xl">
       <UserProfileSidebar activeTab={activeTab} switchTab={switchTab} />
       {activeTab === "Profile" && (
-        <AcccountProfileTab className={tabClassName} user={user} />
+        <AcccountProfileTab className={tabClassName} />
       )}
       {activeTab === "Security" && (
         <AccountSecurityTab className={tabClassName} />

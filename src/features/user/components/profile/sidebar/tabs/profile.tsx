@@ -1,20 +1,15 @@
 import { useState } from "react";
 
-import type { UserType } from "@/features/user/types";
-
 import { ChangeEmailForm } from "@/features/user/components/forms/change-email";
 import { ChangeNameForm } from "@/features/user/components/forms/change-name";
 import { Separator } from "@/components/ui/separator";
+import { authClient } from "@/features/auth/client";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utilities";
 
-function AcccountProfileTab({
-  className,
-  user,
-}: {
-  className?: string;
-  user: UserType;
-}) {
+function AcccountProfileTab({ className }: { className?: string }) {
+  const { data } = authClient.useSession();
   const [isChangingName, setIsChangingName] = useState(false);
   const [isChangingEmail, setIsChangingEmail] = useState(false);
 
@@ -43,8 +38,12 @@ function AcccountProfileTab({
           <ChangeNameForm onClose={closeChangeNameForm} className="w-1/2" />
         ) : (
           <div className="flex flex-1 items-center justify-between">
-            <p>{user.name}</p>
-            <Button onClick={() => setIsChangingName(true)} variant="ghost">
+            {data ? <p>{data.user.name}</p> : <Skeleton className="h-4 w-20" />}
+            <Button
+              onClick={() => setIsChangingName(true)}
+              disabled={data === null}
+              variant="ghost"
+            >
               Change name
             </Button>
           </div>
@@ -59,15 +58,25 @@ function AcccountProfileTab({
       >
         <h3 className="text-md w-1/3 text-left font-semibold">Email address</h3>
         {isChangingEmail ? (
-          <ChangeEmailForm
-            emailVerified={user.emailVerified}
-            onClose={closeChangeEmailForm}
-            className="w-1/2"
-          />
+          data && (
+            <ChangeEmailForm
+              emailVerified={data.user.emailVerified}
+              onClose={closeChangeEmailForm}
+              className="w-1/2"
+            />
+          )
         ) : (
           <div className="flex flex-1 items-center justify-between">
-            <p>{user.email}</p>
-            <Button onClick={() => setIsChangingEmail(true)} variant="ghost">
+            {data ? (
+              <p>{data.user.email}</p>
+            ) : (
+              <Skeleton className="h-4 w-20" />
+            )}
+            <Button
+              onClick={() => setIsChangingEmail(true)}
+              disabled={data === null}
+              variant="ghost"
+            >
               Change email
             </Button>
           </div>

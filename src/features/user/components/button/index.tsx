@@ -41,7 +41,7 @@ function UserButton({ className }: { className?: string }) {
           <SignOutOption />
         </DropdownMenuContent>
       </DropdownMenu>
-      <UserProfile user={data.user} />
+      <UserProfile />
     </Dialog>
   );
 }
